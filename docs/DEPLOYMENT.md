@@ -11,10 +11,11 @@
 
 1. Create a new Supabase project and wait for provisioning to complete.
 2. Open **SQL Editor** in the Supabase Dashboard (or use the Supabase CLI `supabase db push`).
-3. Run the three migration files in exact order:
+3. Run the migration files in exact order:
    - [`supabase/migrations/001_initial_schema.sql`](../supabase/migrations/001_initial_schema.sql)
    - [`supabase/migrations/002_rls_policies.sql`](../supabase/migrations/002_rls_policies.sql)
    - [`supabase/migrations/003_functions_triggers.sql`](../supabase/migrations/003_functions_triggers.sql)
+   - [`supabase/migrations/004_grants.sql`](../supabase/migrations/004_grants.sql) *(safe idempotent grants if tables were created before `002` included grants)*
 4. Seed the reference data (Furnace levels `Lv.1`–`Lv.30` and `FC1`–`FC10`, Troop tiers `T9`–`T11`, default alliance settings, and the Whiteout Survival Hero catalog):
    - [`supabase/seed.sql`](../supabase/seed.sql)
 5. *(Recommended)* Verify RLS and role isolation by running [`supabase/tests/rls_verification.sql`](../supabase/tests/rls_verification.sql) in the SQL Editor. It executes inside a transaction and rolls back all test rows automatically.
