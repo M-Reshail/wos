@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  ArrowLeftRight,
   BarChart3,
   Crown,
   GitCompareArrows,
@@ -17,11 +18,12 @@ import {
   Snowflake,
   Sparkles,
   Swords,
+  User,
   UserCircle,
   Users,
   Wrench,
 } from "lucide-react";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -33,9 +35,15 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { SwitchAccountDialog } from "@/components/layout/switch-account-dialog";
 import { RoleBadge } from "@/components/shared/role-badge";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
-import { saveRecentAccount } from "@/lib/client/recent-accounts";
+import {
+  getRecentAccountsServerSnapshot,
+  getRecentAccountsSnapshot,
+  saveRecentAccount,
+  subscribeRecentAccounts,
+} from "@/lib/client/recent-accounts";
 import { logoutAction } from "@/app/(auth)/actions";
 import type { AllianceSettings, AppUser } from "@/types/database";
 
@@ -157,16 +165,37 @@ function NavList({
 
 export function AppShell({
   user,
+  avatarUrl,
   allianceSettings,
   children,
 }: {
   user: AppUser;
+  avatarUrl?: string | null;
   allianceSettings: AllianceSettings;
   children: ReactNode;
 }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [switchOpen, setSwitchOpen] = useState(false);
+  const [switchTargetId, setSwitchTargetId] = useState<string | undefined>(undefined);
+  const [switchSessionKey, setSwitchSessionKey] = useState(0);
   const sections = buildNavSections(user.role);
+
+  const recentAccounts = useSyncExternalStore(
+    subscribeRecentAccounts,
+    getRecentAccountsSnapshot,
+    getRecentAccountsServerSnapshot
+  );
+
+  const otherAccounts = recentAccounts.filter(
+    (acc) => acc.inGameId.toLowerCase() !== user.in_game_id.toLowerCase()
+  );
+
+  function openSwitchDialog(targetId?: string) {
+    setSwitchTargetId(targetId);
+    setSwitchSessionKey((prev) => prev + 1);
+    setSwitchOpen(true);
+  }
 
   useEffect(() => {
     saveRecentAccount({ inGameId: user.in_game_id, name: user.full_name });
@@ -276,6 +305,9 @@ export function AppShell({
                   className="flex items-center gap-2.5 px-2 hover:bg-accent"
                 >
                   <Avatar className="size-8 border border-primary/30">
+                    {avatarUrl ? (
+                      <AvatarImage src={avatarUrl} alt={user.full_name || user.in_game_id} />
+                    ) : null}
                     <AvatarFallback className="bg-primary/15 text-primary text-xs font-semibold">
                       {initials}
                     </AvatarFallback>
@@ -303,6 +335,34 @@ export function AppShell({
                     Account Settings
                   </Link>
                 </DropdownMenuItem>
+                {otherAccounts.length > 0 ? (
+                  <>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuLabel className="text-[11px] font-medium text-muted-foreground py-1">
+                      Quick Switch
+                    </DropdownMenuLabel>
+                    {otherAccounts.slice(0, 4).map((acc) => (
+                      <DropdownMenuItem
+                        key={acc.inGameId}
+                        onSelect={() => openSwitchDialog(acc.inGameId)}
+                        className="cursor-pointer"
+                      >
+                        <User className="mr-2 size-4 text-primary" />
+                        <span className="truncate font-mono text-xs">
+                          {acc.inGameId}
+                          {acc.name ? ` (${acc.name})` : ""}
+                        </span>
+                      </DropdownMenuItem>
+                    ))}
+                  </>
+                ) : null}
+                <DropdownMenuItem
+                  onSelect={() => openSwitchDialog(undefined)}
+                  className="cursor-pointer"
+                >
+                  <ArrowLeftRight className="mr-2 size-4 text-primary" />
+                  Switch Account...
+                </DropdownMenuItem>
                 <Separator className="my-1" />
                 <form action={logoutAction}>
                   <button
@@ -322,6 +382,15 @@ export function AppShell({
           {children}
         </main>
       </div>
+
+      <SwitchAccountDialog
+        key={switchSessionKey}
+        open={switchOpen}
+        onOpenChange={setSwitchOpen}
+        currentInGameId={user.in_game_id}
+        initialTargetId={switchTargetId}
+        otherAccounts={otherAccounts}
+      />
     </div>
   );
 }

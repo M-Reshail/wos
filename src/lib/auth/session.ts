@@ -12,6 +12,7 @@ export interface AuthContext {
     in_game_id: string;
     furnace_level: string;
     helios_status: "Not Unlocked" | "Unlocked";
+    avatar_url: string | null;
   } | null;
   allianceSettings: AllianceSettings;
 }
@@ -49,7 +50,7 @@ export async function getOptionalAuthContext(): Promise<AuthContext | null> {
         .maybeSingle(),
       supabase
         .from("player_profiles")
-        .select("id, player_name, in_game_id, furnace_level, helios_status")
+        .select("id, player_name, in_game_id, furnace_level, helios_status, avatar_url")
         .eq("user_id", authUser.id)
         .maybeSingle(),
       supabase

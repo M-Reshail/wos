@@ -10,7 +10,11 @@ async function AuthenticatedAppFrame({
 }) {
   const ctx = await requireAuthContext();
   return (
-    <AppShell user={ctx.user} allianceSettings={ctx.allianceSettings}>
+    <AppShell
+      user={ctx.user}
+      avatarUrl={ctx.ownProfile?.avatar_url}
+      allianceSettings={ctx.allianceSettings}
+    >
       {children}
     </AppShell>
   );
