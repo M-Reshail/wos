@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -35,6 +35,7 @@ import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { RoleBadge } from "@/components/shared/role-badge";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { saveRecentAccount } from "@/lib/client/recent-accounts";
 import { logoutAction } from "@/app/(auth)/actions";
 import type { AllianceSettings, AppUser } from "@/types/database";
 
@@ -166,6 +167,10 @@ export function AppShell({
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const sections = buildNavSections(user.role);
+
+  useEffect(() => {
+    saveRecentAccount({ inGameId: user.in_game_id, name: user.full_name });
+  }, [user.in_game_id, user.full_name]);
 
   const initials = (user.full_name || user.in_game_id)
     .split(/\s+/)

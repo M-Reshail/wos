@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Loader2, LogIn, UserPlus } from "lucide-react";
@@ -17,6 +17,11 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { InGameIdField } from "@/components/auth/ingame-id-field";
+import {
+  saveRecentAccount,
+  storeBrowserCredential,
+} from "@/lib/client/recent-accounts";
 import { loginAction, registerAction } from "@/app/(auth)/actions";
 
 export function LandingAuthCard({
@@ -25,6 +30,7 @@ export function LandingAuthCard({
   supabaseConfigured: boolean;
 }) {
   const router = useRouter();
+  const loginPasswordRef = useRef<HTMLInputElement | null>(null);
 
   // Sign In state
   const [loginId, setLoginId] = useState("");
@@ -53,6 +59,11 @@ export function LandingAuthCard({
         setLoginError(result.message ?? "Unable to sign in.");
         return;
       }
+      saveRecentAccount({ inGameId: loginId });
+      await storeBrowserCredential({
+        inGameId: loginId,
+        password: loginPassword,
+      });
       toast.success("Signed in to Alliance Command.");
       router.push(result.redirectTo ?? "/");
       router.refresh();
@@ -76,6 +87,12 @@ export function LandingAuthCard({
         setRegError(result.message ?? "Registration failed.");
         return;
       }
+      saveRecentAccount({ inGameId: regId, name: fullName });
+      await storeBrowserCredential({
+        inGameId: regId,
+        password: regPassword,
+        name: fullName,
+      });
       toast.success("Welcome to State 2977! Complete your commander profile.");
       router.push(result.redirectTo ?? "/player/onboarding");
       router.refresh();
@@ -133,16 +150,12 @@ export function LandingAuthCard({
             <form method="post" onSubmit={handleLogin} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="landing-login-id">In-game User ID</Label>
-                <Input
+                <InGameIdField
                   id="landing-login-id"
-                  name="username"
-                  type="text"
-                  autoComplete="username"
-                  placeholder="e.g. 422348039"
-                  className="font-mono bg-white dark:bg-background/70"
                   value={loginId}
-                  onChange={(e) => setLoginId(e.target.value)}
-                  required
+                  onChange={setLoginId}
+                  onSelectSaved={() => loginPasswordRef.current?.focus()}
+                  className="bg-white dark:bg-background/70"
                 />
               </div>
 
@@ -157,6 +170,7 @@ export function LandingAuthCard({
                   </Link>
                 </div>
                 <Input
+                  ref={loginPasswordRef}
                   id="landing-login-pass"
                   name="password"
                   type="password"
@@ -215,16 +229,12 @@ export function LandingAuthCard({
 
               <div className="space-y-1.5">
                 <Label htmlFor="landing-reg-id">In-game User ID</Label>
-                <Input
+                <InGameIdField
                   id="landing-reg-id"
-                  name="username"
-                  type="text"
-                  autoComplete="username"
-                  placeholder="e.g. 422348039"
-                  className="font-mono bg-white dark:bg-background/70"
                   value={regId}
-                  onChange={(e) => setRegId(e.target.value)}
-                  required
+                  onChange={setRegId}
+                  isRegistration
+                  className="bg-white dark:bg-background/70"
                 />
               </div>
 

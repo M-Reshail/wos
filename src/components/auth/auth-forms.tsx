@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, KeyRound, Loader2, Snowflake } from "lucide-react";
@@ -17,8 +17,13 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { InGameIdField } from "@/components/auth/ingame-id-field";
 import { Snowfall3D } from "@/components/shared/snowfall-3d";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
+import {
+  saveRecentAccount,
+  storeBrowserCredential,
+} from "@/lib/client/recent-accounts";
 import {
   loginAction,
   registerAction,
@@ -99,6 +104,7 @@ export function LoginForm({
   supabaseConfigured: boolean;
 }) {
   const router = useRouter();
+  const passwordRef = useRef<HTMLInputElement | null>(null);
   const [inGameId, setInGameId] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(() => {
@@ -126,6 +132,8 @@ export function LoginForm({
         setErrorMessage(result.message ?? "Unable to sign in.");
         return;
       }
+      saveRecentAccount({ inGameId });
+      await storeBrowserCredential({ inGameId, password });
       toast.success("Signed in to Alliance Command.");
       router.push(result.redirectTo ?? "/");
       router.refresh();
@@ -169,16 +177,11 @@ export function LoginForm({
       <form method="post" onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="login-ingame-id">In-game User ID</Label>
-          <Input
+          <InGameIdField
             id="login-ingame-id"
-            name="username"
-            type="text"
-            autoComplete="username"
-            placeholder="e.g. 433454545"
-            className="font-mono"
             value={inGameId}
-            onChange={(e) => setInGameId(e.target.value)}
-            required
+            onChange={setInGameId}
+            onSelectSaved={() => passwordRef.current?.focus()}
           />
         </div>
 
@@ -193,6 +196,7 @@ export function LoginForm({
             </Link>
           </div>
           <Input
+            ref={passwordRef}
             id="login-password"
             name="password"
             type="password"
@@ -246,6 +250,12 @@ export function RegisterForm({ supabaseConfigured }: { supabaseConfigured: boole
         return;
       }
 
+      saveRecentAccount({ inGameId, name: fullName });
+      await storeBrowserCredential({
+        inGameId,
+        password,
+        name: fullName,
+      });
       toast.success("Account registered! Complete your commander profile.");
       router.push(result.redirectTo ?? "/player/onboarding");
       router.refresh();
@@ -301,16 +311,12 @@ export function RegisterForm({ supabaseConfigured }: { supabaseConfigured: boole
 
         <div className="space-y-2">
           <Label htmlFor="reg-ingame-id">In-game User ID</Label>
-          <Input
+          <InGameIdField
             id="reg-ingame-id"
-            name="username"
-            type="text"
-            autoComplete="username"
-            placeholder="e.g. 433454545"
-            className="font-mono"
             value={inGameId}
-            onChange={(e) => setInGameId(e.target.value)}
-            required
+            onChange={setInGameId}
+            isRegistration
+            placeholder="e.g. 433454545"
           />
         </div>
 
