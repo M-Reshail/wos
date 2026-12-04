@@ -64,7 +64,7 @@ Self-registration ALWAYS creates a `player` account. Only the initial system own
 
 1. Push the repository to GitHub/GitLab/Bitbucket and import it into Vercel.
 2. Confirm **Framework Preset** is `Next.js`.
-3. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_SITE_URL` (your production `https://...vercel.app` or custom domain) to Vercel Environment Variables.
-   - Note: Add `SUPABASE_SERVICE_ROLE_KEY` to Vercel (server-only, never `NEXT_PUBLIC_`) if you want Admins to be able to issue temporary password resets directly from `/admin/users`. All standard queries and role checks run strictly on user-scoped Supabase Auth + PostgreSQL RLS.
+3. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL` (your production `https://...vercel.app` or custom domain), and `SUPABASE_SERVICE_ROLE_KEY` (server-only, never `NEXT_PUBLIC_`) to Vercel Environment Variables.
+   - `SUPABASE_SERVICE_ROLE_KEY` stays strictly on the server and enables immediate In-game User ID signup without email confirmation as well as Admin temporary password resets in `/admin/users`. All standard queries and role checks run on user-scoped Supabase Auth + PostgreSQL RLS.
 4. Trigger a production deploy (`vercel --prod` or git push).
 5. Perform end-to-end verification across all three roles (`Player`, `Leader`, `Admin`).

@@ -1,8 +1,9 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { createClient as createSupabaseAdminClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { getSupabaseEnv, isSupabaseConfigured } from "@/lib/supabase/env";
 import { getRoleHomePath, inGameIdToAuthEmail } from "@/lib/constants/game";
 import {
   loginSchema,
@@ -151,6 +152,64 @@ export async function registerAction(input: {
 
   const authEmail = inGameIdToAuthEmail(parsed.data.inGameId);
   const supabase = await createClient();
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+
+  // When SUPABASE_SERVICE_ROLE_KEY is configured server-side, create the user
+  // pre-confirmed so In-game User ID accounts work without any email inbox.
+  if (serviceRoleKey) {
+    try {
+      const { url } = getSupabaseEnv();
+      const adminClient = createSupabaseAdminClient(url, serviceRoleKey, {
+        auth: { autoRefreshToken: false, persistSession: false },
+      });
+
+      const { error: createErr } = await adminClient.auth.admin.createUser({
+        email: authEmail,
+        password: parsed.data.password,
+        email_confirm: true,
+        user_metadata: {
+          full_name: parsed.data.fullName,
+          in_game_id: parsed.data.inGameId.trim(),
+        },
+      });
+
+      if (createErr) {
+        const msg = createErr.message.toLowerCase();
+        if (msg.includes("already") || msg.includes("exists")) {
+          return {
+            ok: false,
+            message: "This In-game User ID is already registered. Sign in instead.",
+          };
+        }
+        return { ok: false, message: createErr.message };
+      }
+
+      const { error: signInErr } = await supabase.auth.signInWithPassword({
+        email: authEmail,
+        password: parsed.data.password,
+      });
+
+      if (signInErr) {
+        return {
+          ok: true,
+          redirectTo: "/login",
+          message: "Account created. Please sign in with your In-game User ID.",
+        };
+      }
+
+      return {
+        ok: true,
+        redirectTo: "/player/onboarding",
+        message: "Account created successfully.",
+      };
+    } catch {
+      return {
+        ok: false,
+        message:
+          "Cannot connect to Supabase Auth. Check NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local and restart the server.",
+      };
+    }
+  }
 
   let data: Awaited<ReturnType<typeof supabase.auth.signUp>>["data"];
   let error: Awaited<ReturnType<typeof supabase.auth.signUp>>["error"];
