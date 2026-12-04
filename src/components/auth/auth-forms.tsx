@@ -146,11 +146,12 @@ export function LoginForm({
         </Alert>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form method="post" onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="login-ingame-id">In-game User ID</Label>
           <Input
             id="login-ingame-id"
+            name="username"
             type="text"
             autoComplete="username"
             placeholder="e.g. 433454545"
@@ -173,6 +174,7 @@ export function LoginForm({
           </div>
           <Input
             id="login-password"
+            name="password"
             type="password"
             autoComplete="current-password"
             placeholder="Enter your password"
@@ -262,11 +264,12 @@ export function RegisterForm({ supabaseConfigured }: { supabaseConfigured: boole
         </Alert>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form method="post" onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="reg-name">Commander Display Name</Label>
           <Input
             id="reg-name"
+            name="name"
             type="text"
             autoComplete="name"
             placeholder="e.g. FrostValkyrie"
@@ -280,6 +283,7 @@ export function RegisterForm({ supabaseConfigured }: { supabaseConfigured: boole
           <Label htmlFor="reg-ingame-id">In-game User ID</Label>
           <Input
             id="reg-ingame-id"
+            name="username"
             type="text"
             autoComplete="username"
             placeholder="e.g. 433454545"
@@ -294,6 +298,7 @@ export function RegisterForm({ supabaseConfigured }: { supabaseConfigured: boole
           <Label htmlFor="reg-password">Password</Label>
           <Input
             id="reg-password"
+            name="password"
             type="password"
             autoComplete="new-password"
             placeholder="Minimum 8 characters"
@@ -307,6 +312,7 @@ export function RegisterForm({ supabaseConfigured }: { supabaseConfigured: boole
           <Label htmlFor="reg-confirm">Confirm Password</Label>
           <Input
             id="reg-confirm"
+            name="confirm-password"
             type="password"
             autoComplete="new-password"
             placeholder="Re-enter password"
