@@ -40,12 +40,32 @@ export async function loginAction(input: {
 
   const authEmail = inGameIdToAuthEmail(parsed.data.inGameId);
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: authEmail,
-    password: parsed.data.password,
-  });
+  let data: Awaited<ReturnType<typeof supabase.auth.signInWithPassword>>["data"];
+  let error: Awaited<ReturnType<typeof supabase.auth.signInWithPassword>>["error"];
+
+  try {
+    const result = await supabase.auth.signInWithPassword({
+      email: authEmail,
+      password: parsed.data.password,
+    });
+    data = result.data;
+    error = result.error;
+  } catch {
+    return {
+      ok: false,
+      message:
+        "Cannot connect to Supabase Auth. Check NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local and restart the server.",
+    };
+  }
 
   if (error || !data.user) {
+    if (error?.message?.toLowerCase().includes("fetch failed")) {
+      return {
+        ok: false,
+        message:
+          "Cannot connect to Supabase Auth. Check NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local and restart the server.",
+      };
+    }
     return {
       ok: false,
       message: "Invalid In-game User ID or password.",
@@ -132,19 +152,39 @@ export async function registerAction(input: {
   const authEmail = inGameIdToAuthEmail(parsed.data.inGameId);
   const supabase = await createClient();
 
-  const { data, error } = await supabase.auth.signUp({
-    email: authEmail,
-    password: parsed.data.password,
-    options: {
-      // Role is ALWAYS enforced as 'player' inside PostgreSQL handle_new_auth_user()
-      data: {
-        full_name: parsed.data.fullName,
-        in_game_id: parsed.data.inGameId.trim(),
+  let data: Awaited<ReturnType<typeof supabase.auth.signUp>>["data"];
+  let error: Awaited<ReturnType<typeof supabase.auth.signUp>>["error"];
+
+  try {
+    const result = await supabase.auth.signUp({
+      email: authEmail,
+      password: parsed.data.password,
+      options: {
+        // Role is ALWAYS enforced as 'player' inside PostgreSQL handle_new_auth_user()
+        data: {
+          full_name: parsed.data.fullName,
+          in_game_id: parsed.data.inGameId.trim(),
+        },
       },
-    },
-  });
+    });
+    data = result.data;
+    error = result.error;
+  } catch {
+    return {
+      ok: false,
+      message:
+        "Cannot connect to Supabase Auth. Check NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local and restart the server.",
+    };
+  }
 
   if (error) {
+    if (error.message.toLowerCase().includes("fetch failed")) {
+      return {
+        ok: false,
+        message:
+          "Cannot connect to Supabase Auth. Check NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local and restart the server.",
+      };
+    }
     if (error.message.toLowerCase().includes("already registered")) {
       return {
         ok: false,

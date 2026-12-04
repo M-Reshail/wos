@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { HERO_STAR_LEVELS, inGameIdToAuthEmail } from "@/lib/constants/game";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
 import {
   adminAssignRoleSchema,
   adminResetPasswordSchema,
@@ -131,5 +132,21 @@ describe("Auth and role assignment security schemas", () => {
         newPassword: "TempPassword123",
       }).success
     ).toBe(true);
+  });
+
+  it("rejects placeholder Supabase env values in isSupabaseConfigured", () => {
+    const prevUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const prevKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+    process.env.NEXT_PUBLIC_SUPABASE_URL = "https://your-project-ref.supabase.co";
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "your-supabase-anon-key";
+    expect(isSupabaseConfigured()).toBe(false);
+
+    process.env.NEXT_PUBLIC_SUPABASE_URL = "https://abcdefghij.supabase.co";
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "sb_publishable_example_key";
+    expect(isSupabaseConfigured()).toBe(true);
+
+    process.env.NEXT_PUBLIC_SUPABASE_URL = prevUrl;
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = prevKey;
   });
 });
