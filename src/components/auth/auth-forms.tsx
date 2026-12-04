@@ -1,0 +1,442 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { AlertCircle, KeyRound, Loader2, Snowflake } from "lucide-react";
+import { toast } from "sonner";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  loginAction,
+  registerAction,
+  resetPasswordAction,
+} from "@/app/(auth)/actions";
+
+function AuthShell({
+  title,
+  description,
+  children,
+  footer,
+}: {
+  title: string;
+  description: string;
+  children: React.ReactNode;
+  footer?: React.ReactNode;
+}) {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12">
+      <Link
+        href="/"
+        className="mb-6 flex items-center gap-3 text-foreground hover:opacity-90 transition-opacity"
+      >
+        <div className="flex size-10 items-center justify-center rounded-xl border border-primary/40 bg-primary/15 text-primary gold-glow-subtle">
+          <Snowflake className="size-5" aria-hidden="true" />
+        </div>
+        <div>
+          <span className="block text-base font-bold tracking-tight">
+            Whiteout Survival
+          </span>
+          <span className="block text-xs font-mono text-primary">
+            ALLIANCE COMMAND
+          </span>
+        </div>
+      </Link>
+
+      <Card className="w-full max-w-md border-border/90 bg-card/95 gold-glow-subtle">
+        <CardHeader className="space-y-1.5">
+          <CardTitle className="text-xl font-bold">{title}</CardTitle>
+          <CardDescription>{description}</CardDescription>
+        </CardHeader>
+        <CardContent>{children}</CardContent>
+        {footer ? (
+          <CardFooter className="border-t border-border/70 pt-4 text-sm text-muted-foreground justify-center">
+            {footer}
+          </CardFooter>
+        ) : null}
+      </Card>
+    </div>
+  );
+}
+
+export function LoginForm({
+  nextPath,
+  errorCode,
+  supabaseConfigured,
+}: {
+  nextPath?: string;
+  errorCode?: string;
+  supabaseConfigured: boolean;
+}) {
+  const router = useRouter();
+  const [inGameId, setInGameId] = useState("");
+  const [password, setPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState<string | null>(() => {
+    if (errorCode === "inactive") {
+      return "Your account has been suspended. Contact an Alliance Admin.";
+    }
+    if (errorCode === "auth_callback" || errorCode === "invalid_link") {
+      return "Session link expired or invalid. Sign in using your In-game User ID and password.";
+    }
+    if (errorCode === "setup") {
+      return "Supabase environment variables are not configured yet.";
+    }
+    return null;
+  });
+  const [submitting, setSubmitting] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setErrorMessage(null);
+    setSubmitting(true);
+
+    try {
+      const result = await loginAction({ inGameId, password, next: nextPath });
+      if (!result.ok) {
+        setErrorMessage(result.message ?? "Unable to sign in.");
+        return;
+      }
+      toast.success("Signed in to Alliance Command.");
+      router.push(result.redirectTo ?? "/");
+      router.refresh();
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <AuthShell
+      title="Sign in to Alliance Command"
+      description="Enter your Whiteout Survival In-game User ID and password."
+      footer={
+        <span>
+          New to the alliance?{" "}
+          <Link href="/register" className="text-primary font-medium hover:underline">
+            Register with In-game ID
+          </Link>
+        </span>
+      }
+    >
+      {!supabaseConfigured ? (
+        <Alert className="mb-4 border-amber-500/40 bg-amber-500/10 text-amber-200">
+          <AlertCircle className="size-4" />
+          <AlertTitle>Supabase Not Connected</AlertTitle>
+          <AlertDescription className="text-xs">
+            Copy <code className="font-mono">.env.example</code> to{" "}
+            <code className="font-mono">.env.local</code> and add your Supabase URL and
+            Anon Key.
+          </AlertDescription>
+        </Alert>
+      ) : null}
+
+      {errorMessage ? (
+        <Alert variant="destructive" className="mb-4 border-destructive/40 bg-destructive/10">
+          <AlertCircle className="size-4" />
+          <AlertDescription>{errorMessage}</AlertDescription>
+        </Alert>
+      ) : null}
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="login-ingame-id">In-game User ID</Label>
+          <Input
+            id="login-ingame-id"
+            type="text"
+            autoComplete="username"
+            placeholder="e.g. 433454545"
+            className="font-mono"
+            value={inGameId}
+            onChange={(e) => setInGameId(e.target.value)}
+            required
+          />
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label htmlFor="login-password">Password</Label>
+            <Link
+              href="/forgot-password"
+              className="text-xs text-primary hover:underline"
+            >
+              Forgot password?
+            </Link>
+          </div>
+          <Input
+            id="login-password"
+            type="password"
+            autoComplete="current-password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
+
+        <Button type="submit" className="w-full font-semibold" disabled={submitting}>
+          {submitting ? (
+            <>
+              <Loader2 className="mr-2 size-4 animate-spin" />
+              Authenticating...
+            </>
+          ) : (
+            "Sign In"
+          )}
+        </Button>
+      </form>
+    </AuthShell>
+  );
+}
+
+export function RegisterForm({ supabaseConfigured }: { supabaseConfigured: boolean }) {
+  const router = useRouter();
+  const [fullName, setFullName] = useState("");
+  const [inGameId, setInGameId] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setErrorMessage(null);
+    setSubmitting(true);
+
+    try {
+      const result = await registerAction({
+        fullName,
+        inGameId,
+        password,
+        confirmPassword,
+      });
+
+      if (!result.ok) {
+        setErrorMessage(result.message ?? "Registration failed.");
+        return;
+      }
+
+      toast.success("Account registered! Complete your commander profile.");
+      router.push(result.redirectTo ?? "/player/onboarding");
+      router.refresh();
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <AuthShell
+      title="Register with In-game User ID"
+      description="Create your player account using your unique Whiteout Survival ID. New accounts always start with Player permissions."
+      footer={
+        <span>
+          Already registered?{" "}
+          <Link href="/login" className="text-primary font-medium hover:underline">
+            Sign in
+          </Link>
+        </span>
+      }
+    >
+      {!supabaseConfigured ? (
+        <Alert className="mb-4 border-amber-500/40 bg-amber-500/10 text-amber-200">
+          <AlertCircle className="size-4" />
+          <AlertDescription className="text-xs">
+            Configure <code className="font-mono">.env.local</code> with your Supabase
+            credentials before registering users.
+          </AlertDescription>
+        </Alert>
+      ) : null}
+
+      {errorMessage ? (
+        <Alert variant="destructive" className="mb-4 border-destructive/40 bg-destructive/10">
+          <AlertCircle className="size-4" />
+          <AlertDescription>{errorMessage}</AlertDescription>
+        </Alert>
+      ) : null}
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="reg-name">Commander Display Name</Label>
+          <Input
+            id="reg-name"
+            type="text"
+            autoComplete="name"
+            placeholder="e.g. FrostValkyrie"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            required
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="reg-ingame-id">In-game User ID</Label>
+          <Input
+            id="reg-ingame-id"
+            type="text"
+            autoComplete="username"
+            placeholder="e.g. 433454545"
+            className="font-mono"
+            value={inGameId}
+            onChange={(e) => setInGameId(e.target.value)}
+            required
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="reg-password">Password</Label>
+          <Input
+            id="reg-password"
+            type="password"
+            autoComplete="new-password"
+            placeholder="Minimum 8 characters"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="reg-confirm">Confirm Password</Label>
+          <Input
+            id="reg-confirm"
+            type="password"
+            autoComplete="new-password"
+            placeholder="Re-enter password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            required
+          />
+        </div>
+
+        <Button type="submit" className="w-full font-semibold" disabled={submitting}>
+          {submitting ? (
+            <>
+              <Loader2 className="mr-2 size-4 animate-spin" />
+              Creating Account...
+            </>
+          ) : (
+            "Create Account"
+          )}
+        </Button>
+      </form>
+    </AuthShell>
+  );
+}
+
+export function ForgotPasswordForm() {
+  return (
+    <AuthShell
+      title="Password Recovery"
+      description="Accounts authenticate exclusively with your In-game User ID and password—no email address is stored or required."
+      footer={
+        <Link href="/login" className="text-primary font-medium hover:underline">
+          Back to Sign In
+        </Link>
+      }
+    >
+      <div className="space-y-4">
+        <Alert className="border-primary/35 bg-primary/10">
+          <KeyRound className="size-4 text-primary" />
+          <AlertTitle>Admin-Assisted Password Reset</AlertTitle>
+          <AlertDescription className="text-xs leading-relaxed mt-1">
+            If you forgot your password, message your <strong>Alliance Admin (R5)</strong>{" "}
+            in-game or on Discord with your <strong>In-game User ID</strong>. The Admin can
+            issue a temporary password from{" "}
+            <span className="font-mono text-primary">User Management</span>, after which
+            you can set a new personal password in{" "}
+            <span className="font-mono text-primary">Account Settings</span>.
+          </AlertDescription>
+        </Alert>
+
+        <Button asChild variant="outline" className="w-full">
+          <Link href="/login">Return to Sign In</Link>
+        </Button>
+      </div>
+    </AuthShell>
+  );
+}
+
+export function ResetPasswordForm() {
+  const router = useRouter();
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setErrorMessage(null);
+    setSubmitting(true);
+
+    try {
+      const result = await resetPasswordAction({ password, confirmPassword });
+      if (!result.ok) {
+        setErrorMessage(result.message ?? "Unable to update password.");
+        return;
+      }
+      toast.success("Password updated successfully.");
+      router.push("/login");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <AuthShell
+      title="Set New Password"
+      description="Choose a strong password for your Alliance Command account."
+    >
+      {errorMessage ? (
+        <Alert variant="destructive" className="mb-4">
+          <AlertCircle className="size-4" />
+          <AlertDescription>{errorMessage}</AlertDescription>
+        </Alert>
+      ) : null}
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="new-password">New Password</Label>
+          <Input
+            id="new-password"
+            type="password"
+            autoComplete="new-password"
+            placeholder="Minimum 8 characters"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="confirm-new-password">Confirm Password</Label>
+          <Input
+            id="confirm-new-password"
+            type="password"
+            autoComplete="new-password"
+            placeholder="Re-enter password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            required
+          />
+        </div>
+        <Button type="submit" className="w-full font-semibold" disabled={submitting}>
+          {submitting ? (
+            <>
+              <Loader2 className="mr-2 size-4 animate-spin" />
+              Saving Password...
+            </>
+          ) : (
+            "Save New Password"
+          )}
+        </Button>
+      </form>
+    </AuthShell>
+  );
+}
