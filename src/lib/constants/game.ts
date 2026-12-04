@@ -75,15 +75,15 @@ export function compareHeroStars(a: HeroStarLevel, b: HeroStarLevel): number {
 
 export function getHeroStarBadgeStyle(star: HeroStarLevel): string {
   if (star === "5 Stars") {
-    return "border-amber-300 bg-amber-50 text-amber-800";
+    return "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/50 dark:bg-amber-400/15 dark:text-amber-300";
   }
   if (star === "4.6" || star === "4.7" || star === "4.8" || star === "4.9") {
-    return "border-amber-200 bg-amber-50/70 text-amber-700";
+    return "border-amber-200 bg-amber-50/70 text-amber-700 dark:border-yellow-500/40 dark:bg-yellow-500/10 dark:text-yellow-200";
   }
   if (star === "4 Stars" || star.startsWith("4.")) {
-    return "border-sky-300 bg-sky-50 text-sky-800";
+    return "border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-400/35 dark:bg-sky-400/10 dark:text-sky-200";
   }
-  return "border-slate-300 bg-slate-100 text-slate-700";
+  return "border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-500/40 dark:bg-slate-500/15 dark:text-slate-300";
 }
 
 export function getHighestTroopTier(

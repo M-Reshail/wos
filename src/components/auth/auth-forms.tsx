@@ -18,6 +18,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Snowfall3D } from "@/components/shared/snowfall-3d";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import {
   loginAction,
   registerAction,
@@ -36,45 +37,49 @@ function AuthShell({
   footer?: React.ReactNode;
 }) {
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center px-4 py-12 overflow-hidden bg-sky-50">
+    <div className="relative min-h-screen flex flex-col items-center justify-center px-4 py-12 overflow-hidden bg-sky-50 dark:bg-[#08101a]">
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat scale-105 brightness-110 saturate-110"
+        className="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat scale-105 brightness-110 saturate-110 dark:brightness-90 dark:saturate-100"
         style={{ backgroundImage: "url('/images/wos-landing-bg.jpg')" }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-gradient-to-b from-sky-100/50 via-white/30 to-sky-100/65"
+        className="pointer-events-none fixed inset-0 bg-gradient-to-b from-sky-100/50 via-white/30 to-sky-100/65 dark:from-[#050c14]/75 dark:via-[#08121d]/65 dark:to-[#050c14]/90"
       />
 
       <Snowfall3D />
 
+      <div className="fixed top-5 right-5 z-20">
+        <ThemeToggle className="size-9 bg-white/90 dark:bg-[#0c1726]/85 border-sky-200 dark:border-sky-400/25 backdrop-blur-md shadow-sm" />
+      </div>
+
       <div className="relative z-10 w-full flex flex-col items-center">
         <Link
           href="/"
-          className="mb-6 flex items-center gap-3 rounded-xl bg-white/85 px-4 py-2 border border-sky-200 shadow-sm backdrop-blur-md hover:bg-white transition-colors"
+          className="mb-6 flex items-center gap-3 rounded-xl bg-white/85 dark:bg-[#0c1726]/85 px-4 py-2 border border-sky-200 dark:border-sky-400/25 shadow-sm backdrop-blur-md hover:bg-white dark:hover:bg-[#0e1b2c] transition-colors"
         >
-          <div className="flex size-9 items-center justify-center rounded-lg bg-sky-600 text-white shadow-sm">
+          <div className="flex size-9 items-center justify-center rounded-lg bg-sky-600 dark:bg-sky-500/20 dark:border dark:border-sky-400/35 text-white dark:text-sky-300 shadow-sm">
             <Snowflake className="size-5" aria-hidden="true" />
           </div>
           <div>
-            <span className="block text-sm font-bold tracking-tight text-slate-900">
+            <span className="block text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100">
               Whiteout Survival
             </span>
-            <span className="block text-[11px] font-mono font-semibold text-sky-700">
+            <span className="block text-[11px] font-mono font-semibold text-sky-700 dark:text-amber-300">
               STATE 2977 • ALLIANCE COMMAND
             </span>
           </div>
         </Link>
 
-        <Card className="w-full max-w-md border-sky-200/90 frost-panel gold-glow-subtle shadow-2xl">
+        <Card className="w-full max-w-md border-sky-200/90 dark:border-sky-400/25 frost-panel gold-glow-subtle shadow-2xl">
           <CardHeader className="space-y-1.5">
-            <CardTitle className="text-xl font-bold text-slate-900">{title}</CardTitle>
-            <CardDescription className="text-slate-600">{description}</CardDescription>
+            <CardTitle className="text-xl font-bold text-foreground">{title}</CardTitle>
+            <CardDescription className="text-muted-foreground">{description}</CardDescription>
           </CardHeader>
           <CardContent>{children}</CardContent>
           {footer ? (
-            <CardFooter className="border-t border-sky-100 pt-4 text-sm text-slate-600 justify-center">
+            <CardFooter className="border-t border-border/70 pt-4 text-sm text-muted-foreground justify-center">
               {footer}
             </CardFooter>
           ) : null}
@@ -143,10 +148,10 @@ export function LoginForm({
       }
     >
       {!supabaseConfigured ? (
-        <Alert className="mb-4 border-amber-300 bg-amber-50 text-amber-900">
-          <AlertCircle className="size-4 text-amber-600" />
+        <Alert className="mb-4 border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+          <AlertCircle className="size-4 text-amber-600 dark:text-amber-300" />
           <AlertTitle>Supabase Not Connected</AlertTitle>
-          <AlertDescription className="text-xs text-amber-800">
+          <AlertDescription className="text-xs text-amber-800 dark:text-amber-200/90">
             Copy <code className="font-mono">.env.example</code> to{" "}
             <code className="font-mono">.env.local</code> and add your Supabase URL and
             Anon Key.
@@ -263,9 +268,9 @@ export function RegisterForm({ supabaseConfigured }: { supabaseConfigured: boole
       }
     >
       {!supabaseConfigured ? (
-        <Alert className="mb-4 border-amber-300 bg-amber-50 text-amber-900">
-          <AlertCircle className="size-4 text-amber-600" />
-          <AlertDescription className="text-xs text-amber-800">
+        <Alert className="mb-4 border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+          <AlertCircle className="size-4 text-amber-600 dark:text-amber-300" />
+          <AlertDescription className="text-xs text-amber-800 dark:text-amber-200/90">
             Configure <code className="font-mono">.env.local</code> with your Supabase
             credentials before registering users.
           </AlertDescription>

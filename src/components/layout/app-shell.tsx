@@ -34,6 +34,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { RoleBadge } from "@/components/shared/role-badge";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { logoutAction } from "@/app/(auth)/actions";
 import type { AllianceSettings, AppUser } from "@/types/database";
 
@@ -259,6 +260,8 @@ export function AppShell({
             <div className="hidden md:block">
               <RoleBadge role={user.role} />
             </div>
+
+            <ThemeToggle className="size-9 border-border bg-card/80" />
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

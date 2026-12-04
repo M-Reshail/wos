@@ -138,7 +138,7 @@ export function LeaderPermissionsManager({
                         {u.role === "admin" ? (
                           <Badge
                             variant="outline"
-                            className="border-amber-300 bg-amber-50 text-amber-800 text-xs"
+                            className="border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/40 dark:bg-amber-500/15 dark:text-amber-300 text-xs"
                           >
                             System Owner
                           </Badge>

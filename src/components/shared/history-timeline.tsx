@@ -37,11 +37,11 @@ function formatDateTime(iso: string): string {
 
 function CategoryBadge({ category }: { category: string }) {
   const styles: Record<string, string> = {
-    furnace: "border-amber-300 bg-amber-50 text-amber-800",
-    troop: "border-emerald-300 bg-emerald-50 text-emerald-800",
-    helios: "border-sky-300 bg-sky-50 text-sky-800",
-    hero: "border-indigo-300 bg-indigo-50 text-indigo-800",
-    profile: "border-slate-300 bg-slate-100 text-slate-700",
+    furnace: "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/40 dark:bg-amber-500/15 dark:text-amber-200",
+    troop: "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-200",
+    helios: "border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-400/40 dark:bg-sky-500/15 dark:text-sky-200",
+    hero: "border-indigo-300 bg-indigo-50 text-indigo-800 dark:border-purple-400/40 dark:bg-purple-500/15 dark:text-purple-200",
+    profile: "border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-500/40 dark:bg-slate-700/30 dark:text-slate-200",
   };
   return (
     <Badge

@@ -48,7 +48,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Whiteout Survival Light Theme: Frost Snow White + Glacial Royal Blue + Furnace Amber */
+/* Whiteout Survival Light Theme (Default): Snow White + Glacial Royal Blue */
 :root {
   --background: #f3f8fd;
   --foreground: #0f172a;
@@ -84,6 +84,41 @@
   --sidebar-ring: #0284c7;
 }
 
+/* Whiteout Survival Dark Theme: Arctic Night Navy + Furnace Gold + Frost Cyan */
+.dark {
+  --background: #08101a;
+  --foreground: #eef5fc;
+  --card: #0e1928;
+  --card-foreground: #eef5fc;
+  --popover: #111f31;
+  --popover-foreground: #eef5fc;
+  --primary: #eab308;
+  --primary-foreground: #09101a;
+  --secondary: #15253a;
+  --secondary-foreground: #dbeafe;
+  --muted: #122033;
+  --muted-foreground: #8fa6c2;
+  --accent: #1a2f4a;
+  --accent-foreground: #7dd3fc;
+  --destructive: #ef4444;
+  --border: #1f344d;
+  --input: #17283d;
+  --ring: #38bdf8;
+  --chart-1: #eab308;
+  --chart-2: #38bdf8;
+  --chart-3: #22c55e;
+  --chart-4: #a78bfa;
+  --chart-5: #f97316;
+  --sidebar: #0a1421;
+  --sidebar-foreground: #e5effa;
+  --sidebar-primary: #eab308;
+  --sidebar-primary-foreground: #09101a;
+  --sidebar-accent: #142438;
+  --sidebar-accent-foreground: #7dd3fc;
+  --sidebar-border: #1b2f46;
+  --sidebar-ring: #38bdf8;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -94,19 +129,27 @@
       radial-gradient(ellipse 85% 45% at 50% -10%, rgba(14, 165, 233, 0.12), transparent),
       radial-gradient(ellipse 60% 35% at 85% 5%, rgba(56, 189, 248, 0.08), transparent);
   }
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 85% 45% at 50% -10%, rgba(56, 189, 248, 0.11), transparent),
+      radial-gradient(ellipse 60% 35% at 85% 5%, rgba(234, 179, 8, 0.08), transparent);
+  }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
   html {
     @apply font-sans;
-    color-scheme: light;
   }
 }
 
 /* Whiteout Survival Ice & Frost Surface Utilities */
 .gold-border-subtle {
   border-color: rgba(2, 132, 199, 0.26);
+}
+
+.dark .gold-border-subtle {
+  border-color: rgba(234, 179, 8, 0.3);
 }
 
 .gold-glow-subtle {
@@ -116,7 +159,19 @@
     0 6px 18px -10px rgba(15, 23, 42, 0.08);
 }
 
+.dark .gold-glow-subtle {
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.16),
+    0 12px 34px -12px rgba(56, 189, 248, 0.22),
+    0 8px 24px -14px rgba(234, 179, 8, 0.18);
+}
+
 .frost-panel {
   background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+}
+
+.dark .frost-panel {
+  background: linear-gradient(180deg, rgba(14, 25, 40, 0.88) 0%, rgba(9, 17, 28, 0.92) 100%);
   backdrop-filter: blur(16px);
 }
