@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, ArrowLeftRight, Loader2, User } from "lucide-react";
+import { AlertCircle, ArrowLeftRight, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,13 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { InGameIdField } from "@/components/auth/ingame-id-field";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   saveRecentAccount,
   storeBrowserCredential,
@@ -23,46 +29,67 @@ import {
 } from "@/lib/client/recent-accounts";
 import { loginAction } from "@/app/(auth)/actions";
 
+const MANUAL_OPTION = "__manual__";
+
 export function SwitchAccountDialog({
   open,
   onOpenChange,
   currentInGameId,
-  initialTargetId,
   otherAccounts,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   currentInGameId: string;
-  initialTargetId?: string;
   otherAccounts: RecentAccount[];
 }) {
   const router = useRouter();
   const passwordRef = useRef<HTMLInputElement | null>(null);
-  const [inGameId, setInGameId] = useState(initialTargetId ?? "");
+
+  const initialSelection = otherAccounts[0]?.inGameId ?? MANUAL_OPTION;
+  const [selectedOption, setSelectedOption] = useState(initialSelection);
+  const [manualId, setManualId] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  const targetInGameId =
+    selectedOption === MANUAL_OPTION ? manualId.trim() : selectedOption;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErrorMessage(null);
 
-    if (inGameId.trim().toLowerCase() === currentInGameId.trim().toLowerCase()) {
+    if (!targetInGameId) {
+      setErrorMessage("Select or enter an In-game User ID.");
+      return;
+    }
+
+    if (targetInGameId.toLowerCase() === currentInGameId.trim().toLowerCase()) {
       setErrorMessage("You are already signed in to this account.");
       return;
     }
 
     setSubmitting(true);
     try {
-      const result = await loginAction({ inGameId, password });
+      const result = await loginAction({
+        inGameId: targetInGameId,
+        password,
+      });
       if (!result.ok) {
         setErrorMessage(result.message ?? "Unable to switch account.");
         return;
       }
 
-      saveRecentAccount({ inGameId });
-      await storeBrowserCredential({ inGameId, password });
-      toast.success(`Switched to account #${inGameId.trim()}.`);
+      const matched = otherAccounts.find(
+        (acc) => acc.inGameId.toLowerCase() === targetInGameId.toLowerCase()
+      );
+      saveRecentAccount({ inGameId: targetInGameId, name: matched?.name });
+      await storeBrowserCredential({
+        inGameId: targetInGameId,
+        password,
+        name: matched?.name,
+      });
+      toast.success(`Switched to account #${targetInGameId}.`);
       onOpenChange(false);
       router.push(result.redirectTo ?? "/");
       router.refresh();
@@ -84,45 +111,9 @@ export function SwitchAccountDialog({
             <span className="font-mono font-semibold text-foreground">
               #{currentInGameId}
             </span>
-            . Pick a saved account or enter another In-game User ID and password.
+            . Select another account and confirm its password to switch securely.
           </DialogDescription>
         </DialogHeader>
-
-        {otherAccounts.length > 0 ? (
-          <div className="space-y-1.5">
-            <p className="text-xs font-medium text-muted-foreground">
-              Quick Select Saved Accounts
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {otherAccounts.map((acc) => {
-                const selected =
-                  inGameId.trim().toLowerCase() === acc.inGameId.toLowerCase();
-                return (
-                  <button
-                    key={acc.inGameId}
-                    type="button"
-                    onClick={() => {
-                      setInGameId(acc.inGameId);
-                      setErrorMessage(null);
-                      passwordRef.current?.focus();
-                    }}
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs transition-colors cursor-pointer ${
-                      selected
-                        ? "border-primary bg-primary/15 text-primary font-semibold"
-                        : "border-border bg-muted/50 text-foreground hover:bg-accent"
-                    }`}
-                  >
-                    <User className="size-3" aria-hidden="true" />
-                    <span className="font-mono">{acc.inGameId}</span>
-                    {acc.name ? (
-                      <span className="text-muted-foreground">({acc.name})</span>
-                    ) : null}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ) : null}
 
         {errorMessage ? (
           <Alert variant="destructive" className="border-destructive/40 bg-destructive/10">
@@ -132,15 +123,57 @@ export function SwitchAccountDialog({
         ) : null}
 
         <form method="post" onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="switch-ingame-id">In-game User ID</Label>
-            <InGameIdField
-              id="switch-ingame-id"
-              value={inGameId}
-              onChange={setInGameId}
-              onSelectSaved={() => passwordRef.current?.focus()}
-            />
-          </div>
+          {otherAccounts.length > 0 ? (
+            <div className="space-y-2">
+              <Label htmlFor="switch-account-select">In-game User ID</Label>
+              <Select
+                value={selectedOption}
+                onValueChange={(val) => {
+                  setSelectedOption(val);
+                  setErrorMessage(null);
+                  if (val !== MANUAL_OPTION) {
+                    passwordRef.current?.focus();
+                  }
+                }}
+              >
+                <SelectTrigger id="switch-account-select" className="w-full font-mono">
+                  <SelectValue placeholder="Choose an account..." />
+                </SelectTrigger>
+                <SelectContent>
+                  {otherAccounts.map((acc) => (
+                    <SelectItem
+                      key={acc.inGameId}
+                      value={acc.inGameId}
+                      className="font-mono"
+                    >
+                      {acc.inGameId}
+                      {acc.name ? ` — ${acc.name}` : ""}
+                    </SelectItem>
+                  ))}
+                  <SelectItem value={MANUAL_OPTION}>
+                    Use another In-game User ID...
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          ) : null}
+
+          {selectedOption === MANUAL_OPTION ? (
+            <div className="space-y-2">
+              <Label htmlFor="switch-manual-id">In-game User ID</Label>
+              <Input
+                id="switch-manual-id"
+                name="wos_ingame_id"
+                type="text"
+                autoComplete="off"
+                placeholder="e.g. 431183395"
+                className="font-mono"
+                value={manualId}
+                onChange={(e) => setManualId(e.target.value)}
+                required
+              />
+            </div>
+          ) : null}
 
           <div className="space-y-2">
             <Label htmlFor="switch-password">Password</Label>

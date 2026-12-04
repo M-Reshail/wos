@@ -18,7 +18,6 @@ import {
   Snowflake,
   Sparkles,
   Swords,
-  User,
   UserCircle,
   Users,
   Wrench,
@@ -177,7 +176,6 @@ export function AppShell({
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [switchOpen, setSwitchOpen] = useState(false);
-  const [switchTargetId, setSwitchTargetId] = useState<string | undefined>(undefined);
   const [switchSessionKey, setSwitchSessionKey] = useState(0);
   const sections = buildNavSections(user.role);
 
@@ -191,8 +189,7 @@ export function AppShell({
     (acc) => acc.inGameId.toLowerCase() !== user.in_game_id.toLowerCase()
   );
 
-  function openSwitchDialog(targetId?: string) {
-    setSwitchTargetId(targetId);
+  function openSwitchDialog() {
     setSwitchSessionKey((prev) => prev + 1);
     setSwitchOpen(true);
   }
@@ -335,33 +332,12 @@ export function AppShell({
                     Account Settings
                   </Link>
                 </DropdownMenuItem>
-                {otherAccounts.length > 0 ? (
-                  <>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuLabel className="text-[11px] font-medium text-muted-foreground py-1">
-                      Quick Switch
-                    </DropdownMenuLabel>
-                    {otherAccounts.slice(0, 4).map((acc) => (
-                      <DropdownMenuItem
-                        key={acc.inGameId}
-                        onSelect={() => openSwitchDialog(acc.inGameId)}
-                        className="cursor-pointer"
-                      >
-                        <User className="mr-2 size-4 text-primary" />
-                        <span className="truncate font-mono text-xs">
-                          {acc.inGameId}
-                          {acc.name ? ` (${acc.name})` : ""}
-                        </span>
-                      </DropdownMenuItem>
-                    ))}
-                  </>
-                ) : null}
                 <DropdownMenuItem
-                  onSelect={() => openSwitchDialog(undefined)}
+                  onSelect={openSwitchDialog}
                   className="cursor-pointer"
                 >
                   <ArrowLeftRight className="mr-2 size-4 text-primary" />
-                  Switch Account...
+                  Switch Account
                 </DropdownMenuItem>
                 <Separator className="my-1" />
                 <form action={logoutAction}>
@@ -388,7 +364,6 @@ export function AppShell({
         open={switchOpen}
         onOpenChange={setSwitchOpen}
         currentInGameId={user.in_game_id}
-        initialTargetId={switchTargetId}
         otherAccounts={otherAccounts}
       />
     </div>
