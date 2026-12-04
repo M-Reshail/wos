@@ -85,22 +85,22 @@ export function LandingAuthCard({
   }
 
   return (
-    <Card className="w-full max-w-md border-sky-400/25 frost-panel gold-glow-subtle shadow-2xl">
+    <Card className="w-full max-w-md border-sky-200/90 frost-panel gold-glow-subtle shadow-2xl">
       <CardHeader className="space-y-1.5 pb-4 text-center">
-        <CardTitle className="text-xl font-bold tracking-tight text-foreground">
+        <CardTitle className="text-xl font-bold tracking-tight text-slate-900">
           Alliance Command Portal
         </CardTitle>
-        <CardDescription className="text-muted-foreground">
+        <CardDescription className="text-slate-600">
           Sign in or register using your Whiteout Survival In-game User ID.
         </CardDescription>
       </CardHeader>
 
       <CardContent>
         {!supabaseConfigured ? (
-          <Alert className="mb-4 border-amber-500/40 bg-amber-500/10 text-amber-200">
-            <AlertCircle className="size-4" />
+          <Alert className="mb-4 border-amber-300 bg-amber-50 text-amber-900">
+            <AlertCircle className="size-4 text-amber-600" />
             <AlertTitle>Supabase Not Connected</AlertTitle>
-            <AlertDescription className="text-xs">
+            <AlertDescription className="text-xs text-amber-800">
               Configure <code className="font-mono">.env.local</code> with your Supabase
               project URL and key, then restart the server.
             </AlertDescription>
@@ -108,7 +108,7 @@ export function LandingAuthCard({
         ) : null}
 
         <Tabs defaultValue="signin" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 bg-secondary/80 border border-border/80 mb-5">
+          <TabsList className="grid w-full grid-cols-2 bg-sky-100/80 border border-sky-200 mb-5">
             <TabsTrigger value="signin" className="gap-1.5">
               <LogIn className="size-3.5" aria-hidden="true" />
               Sign In
@@ -123,7 +123,7 @@ export function LandingAuthCard({
             {loginError ? (
               <Alert
                 variant="destructive"
-                className="mb-4 border-destructive/45 bg-destructive/15"
+                className="mb-4 border-red-200 bg-red-50 text-red-900"
               >
                 <AlertCircle className="size-4" />
                 <AlertDescription>{loginError}</AlertDescription>
@@ -139,7 +139,7 @@ export function LandingAuthCard({
                   type="text"
                   autoComplete="username"
                   placeholder="e.g. 422348039"
-                  className="font-mono bg-background/70"
+                  className="font-mono bg-white"
                   value={loginId}
                   onChange={(e) => setLoginId(e.target.value)}
                   required
@@ -151,7 +151,7 @@ export function LandingAuthCard({
                   <Label htmlFor="landing-login-pass">Password</Label>
                   <Link
                     href="/forgot-password"
-                    className="text-xs text-sky-300 hover:underline"
+                    className="text-xs font-medium text-sky-700 hover:underline"
                   >
                     Forgot password?
                   </Link>
@@ -162,7 +162,7 @@ export function LandingAuthCard({
                   type="password"
                   autoComplete="current-password"
                   placeholder="Enter your password"
-                  className="bg-background/70"
+                  className="bg-white"
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   required
@@ -190,7 +190,7 @@ export function LandingAuthCard({
             {regError ? (
               <Alert
                 variant="destructive"
-                className="mb-4 border-destructive/45 bg-destructive/15"
+                className="mb-4 border-red-200 bg-red-50 text-red-900"
               >
                 <AlertCircle className="size-4" />
                 <AlertDescription>{regError}</AlertDescription>
@@ -206,7 +206,7 @@ export function LandingAuthCard({
                   type="text"
                   autoComplete="name"
                   placeholder="e.g. FrostValkyrie"
-                  className="bg-background/70"
+                  className="bg-white"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   required
@@ -221,7 +221,7 @@ export function LandingAuthCard({
                   type="text"
                   autoComplete="username"
                   placeholder="e.g. 422348039"
-                  className="font-mono bg-background/70"
+                  className="font-mono bg-white"
                   value={regId}
                   onChange={(e) => setRegId(e.target.value)}
                   required
@@ -236,7 +236,7 @@ export function LandingAuthCard({
                   type="password"
                   autoComplete="new-password"
                   placeholder="Minimum 8 characters"
-                  className="bg-background/70"
+                  className="bg-white"
                   value={regPassword}
                   onChange={(e) => setRegPassword(e.target.value)}
                   required
@@ -251,7 +251,7 @@ export function LandingAuthCard({
                   type="password"
                   autoComplete="new-password"
                   placeholder="Re-enter password"
-                  className="bg-background/70"
+                  className="bg-white"
                   value={regConfirm}
                   onChange={(e) => setRegConfirm(e.target.value)}
                   required

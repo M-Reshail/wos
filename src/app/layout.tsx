@@ -16,9 +16,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Whiteout Survival — Alliance Command",
+  title: "Whiteout Survival — State 2977 Alliance Command",
   description:
-    "Centralized alliance member management, hero roster, troop tier, Helios unlock, and progression tracking system for Whiteout Survival.",
+    "Centralized alliance member management, hero roster, troop tier, Helios unlock, and progression tracking system for Whiteout Survival State 2977.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,14 +26,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col bg-background text-foreground selection:bg-primary/25 selection:text-primary"
+        className="min-h-full flex flex-col bg-background text-foreground selection:bg-sky-200 selection:text-sky-950"
       >
         {children}
-        <Toaster richColors position="top-right" theme="dark" />
+        <Toaster richColors position="top-right" theme="light" />
       </body>
     </html>
   );

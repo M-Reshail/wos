@@ -186,7 +186,9 @@ export function PlayerProfileView({
                     ID: {profile.in_game_id}
                   </Badge>
                 </div>
-                <p className="text-sm text-muted-foreground">{profile.alliance_name}</p>
+                <p className="text-sm text-muted-foreground">
+                  {profile.alliance_name || "No Alliance Assigned"}
+                </p>
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <FurnaceBadge level={profile.furnace_level} />
                   <HeliosBadge status={profile.helios_status} />
@@ -283,9 +285,9 @@ export function PlayerProfileView({
                   <Label htmlFor="prof-alliance">Alliance Name</Label>
                   <Input
                     id="prof-alliance"
+                    placeholder="Enter your alliance name"
                     value={allianceName}
                     onChange={(e) => setAllianceName(e.target.value)}
-                    required
                   />
                 </div>
                 <div className="space-y-2">

@@ -103,7 +103,7 @@ CREATE TABLE IF NOT EXISTS public.player_profiles (
   user_id UUID UNIQUE REFERENCES public.users(id) ON DELETE SET NULL,
   player_name TEXT NOT NULL CHECK (char_length(trim(player_name)) BETWEEN 2 AND 50),
   in_game_id TEXT NOT NULL CHECK (in_game_id ~ '^[A-Za-z0-9_-]{3,32}$'),
-  alliance_name TEXT NOT NULL CHECK (char_length(trim(alliance_name)) BETWEEN 2 AND 60),
+  alliance_name TEXT NOT NULL DEFAULT '' CHECK (char_length(trim(alliance_name)) = 0 OR char_length(trim(alliance_name)) BETWEEN 2 AND 60),
   furnace_level TEXT NOT NULL REFERENCES public.furnace_levels(code) ON UPDATE CASCADE,
   helios_status public.helios_state NOT NULL DEFAULT 'Not Unlocked',
   avatar_url TEXT CHECK (

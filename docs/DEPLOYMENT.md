@@ -16,6 +16,7 @@
    - [`supabase/migrations/002_rls_policies.sql`](../supabase/migrations/002_rls_policies.sql)
    - [`supabase/migrations/003_functions_triggers.sql`](../supabase/migrations/003_functions_triggers.sql)
    - [`supabase/migrations/004_grants.sql`](../supabase/migrations/004_grants.sql) *(safe idempotent grants if tables were created before `002` included grants)*
+   - [`supabase/migrations/005_optional_alliance_name.sql`](../supabase/migrations/005_optional_alliance_name.sql) *(allows leaving Alliance Name empty until the player enters it)*
 4. Seed the reference data (Furnace levels `Lv.1`–`Lv.30` and `FC1`–`FC10`, Troop tiers `T9`–`T11`, default alliance settings, and the Whiteout Survival Hero catalog):
    - [`supabase/seed.sql`](../supabase/seed.sql)
 5. *(Recommended)* Verify RLS and role isolation by running [`supabase/tests/rls_verification.sql`](../supabase/tests/rls_verification.sql) in the SQL Editor. It executes inside a transaction and rolls back all test rows automatically.

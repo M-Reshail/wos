@@ -28,8 +28,11 @@ export const playerNameSchema = z
 export const allianceNameSchema = z
   .string()
   .trim()
-  .min(2, "Alliance name must be at least 2 characters.")
-  .max(60, "Alliance name cannot exceed 60 characters.");
+  .max(60, "Alliance name cannot exceed 60 characters.")
+  .refine(
+    (val) => val.length === 0 || val.length >= 2,
+    "Alliance name must be at least 2 characters when provided."
+  );
 
 export const optionalAvatarUrlSchema = z
   .string()

@@ -96,7 +96,9 @@ async function MemberDetailContent({
                     ID: {member.in_game_id}
                   </Badge>
                 </div>
-                <p className="text-sm text-muted-foreground">{member.alliance_name}</p>
+                <p className="text-sm text-muted-foreground">
+                  {member.alliance_name || "No Alliance Assigned"}
+                </p>
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <FurnaceBadge level={member.furnace_level} />
                   <HeliosBadge status={member.helios_status} />

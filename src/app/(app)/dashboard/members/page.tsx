@@ -41,7 +41,6 @@ async function MembersDirectoryContent({
       furnaceLevels={catalogs.furnaceLevels}
       troopTiers={catalogs.troopTiers}
       isAdmin={ctx.user.role === "admin"}
-      defaultAllianceName={catalogs.allianceSettings.alliance_name}
     />
   );
 }

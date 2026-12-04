@@ -25,7 +25,7 @@ export default async function PlayerOnboardingPage() {
       </div>
 
       <OnboardingForms
-        defaultAllianceName={catalogs.allianceSettings.alliance_name}
+        defaultPlayerName={ctx.user.full_name ?? ""}
         defaultInGameId={ctx.user.in_game_id}
         furnaceLevels={catalogs.furnaceLevels}
         troopTiers={catalogs.troopTiers}

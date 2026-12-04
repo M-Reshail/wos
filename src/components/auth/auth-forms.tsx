@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Snowfall3D } from "@/components/shared/snowfall-3d";
 import {
   loginAction,
   registerAction,
@@ -35,43 +36,45 @@ function AuthShell({
   footer?: React.ReactNode;
 }) {
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center px-4 py-12 overflow-hidden">
+    <div className="relative min-h-screen flex flex-col items-center justify-center px-4 py-12 overflow-hidden bg-sky-50">
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat scale-105"
+        className="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat scale-105 brightness-110 saturate-110"
         style={{ backgroundImage: "url('/images/wos-landing-bg.jpg')" }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-gradient-to-b from-[#060d16]/75 via-[#08101a]/70 to-[#060d16]/90"
+        className="pointer-events-none fixed inset-0 bg-gradient-to-b from-sky-100/50 via-white/30 to-sky-100/65"
       />
+
+      <Snowfall3D />
 
       <div className="relative z-10 w-full flex flex-col items-center">
         <Link
           href="/"
-          className="mb-6 flex items-center gap-3 text-foreground hover:opacity-90 transition-opacity"
+          className="mb-6 flex items-center gap-3 rounded-xl bg-white/85 px-4 py-2 border border-sky-200 shadow-sm backdrop-blur-md hover:bg-white transition-colors"
         >
-          <div className="flex size-10 items-center justify-center rounded-xl border border-sky-400/40 bg-sky-500/15 text-sky-300 gold-glow-subtle">
+          <div className="flex size-9 items-center justify-center rounded-lg bg-sky-600 text-white shadow-sm">
             <Snowflake className="size-5" aria-hidden="true" />
           </div>
           <div>
-            <span className="block text-base font-bold tracking-tight">
+            <span className="block text-sm font-bold tracking-tight text-slate-900">
               Whiteout Survival
             </span>
-            <span className="block text-xs font-mono text-primary">
+            <span className="block text-[11px] font-mono font-semibold text-sky-700">
               STATE 2977 • ALLIANCE COMMAND
             </span>
           </div>
         </Link>
 
-        <Card className="w-full max-w-md border-sky-400/25 frost-panel gold-glow-subtle">
+        <Card className="w-full max-w-md border-sky-200/90 frost-panel gold-glow-subtle shadow-2xl">
           <CardHeader className="space-y-1.5">
-            <CardTitle className="text-xl font-bold">{title}</CardTitle>
-            <CardDescription>{description}</CardDescription>
+            <CardTitle className="text-xl font-bold text-slate-900">{title}</CardTitle>
+            <CardDescription className="text-slate-600">{description}</CardDescription>
           </CardHeader>
           <CardContent>{children}</CardContent>
           {footer ? (
-            <CardFooter className="border-t border-border/70 pt-4 text-sm text-muted-foreground justify-center">
+            <CardFooter className="border-t border-sky-100 pt-4 text-sm text-slate-600 justify-center">
               {footer}
             </CardFooter>
           ) : null}
@@ -140,10 +143,10 @@ export function LoginForm({
       }
     >
       {!supabaseConfigured ? (
-        <Alert className="mb-4 border-amber-500/40 bg-amber-500/10 text-amber-200">
-          <AlertCircle className="size-4" />
+        <Alert className="mb-4 border-amber-300 bg-amber-50 text-amber-900">
+          <AlertCircle className="size-4 text-amber-600" />
           <AlertTitle>Supabase Not Connected</AlertTitle>
-          <AlertDescription className="text-xs">
+          <AlertDescription className="text-xs text-amber-800">
             Copy <code className="font-mono">.env.example</code> to{" "}
             <code className="font-mono">.env.local</code> and add your Supabase URL and
             Anon Key.
@@ -260,9 +263,9 @@ export function RegisterForm({ supabaseConfigured }: { supabaseConfigured: boole
       }
     >
       {!supabaseConfigured ? (
-        <Alert className="mb-4 border-amber-500/40 bg-amber-500/10 text-amber-200">
-          <AlertCircle className="size-4" />
-          <AlertDescription className="text-xs">
+        <Alert className="mb-4 border-amber-300 bg-amber-50 text-amber-900">
+          <AlertCircle className="size-4 text-amber-600" />
+          <AlertDescription className="text-xs text-amber-800">
             Configure <code className="font-mono">.env.local</code> with your Supabase
             credentials before registering users.
           </AlertDescription>

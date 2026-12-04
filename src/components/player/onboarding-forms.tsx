@@ -30,12 +30,12 @@ import {
 import type { FurnaceLevelItem, HeliosStatus, TroopTierItem } from "@/types/database";
 
 export function OnboardingForms({
-  defaultAllianceName,
+  defaultPlayerName,
   defaultInGameId,
   furnaceLevels,
   troopTiers,
 }: {
-  defaultAllianceName: string;
+  defaultPlayerName: string;
   defaultInGameId: string;
   furnaceLevels: FurnaceLevelItem[];
   troopTiers: TroopTierItem[];
@@ -49,9 +49,9 @@ export function OnboardingForms({
   const defaultTier = troopTiers[0]?.code ?? "T9";
 
   // Create Profile State
-  const [playerName, setPlayerName] = useState("");
+  const [playerName, setPlayerName] = useState(defaultPlayerName);
   const [inGameId, setInGameId] = useState(defaultInGameId);
-  const [allianceName, setAllianceName] = useState(defaultAllianceName);
+  const [allianceName, setAllianceName] = useState("");
   const [furnaceLevel, setFurnaceLevel] = useState(defaultFurnace);
   const [heliosStatus, setHeliosStatus] = useState<HeliosStatus>("Not Unlocked");
   const [infantryTier, setInfantryTier] = useState(defaultTier);
@@ -164,12 +164,12 @@ export function OnboardingForms({
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="onb-alliance">Alliance Name</Label>
+                  <Label htmlFor="onb-alliance">Alliance Name (optional)</Label>
                   <Input
                     id="onb-alliance"
+                    placeholder="Enter your alliance when joined"
                     value={allianceName}
                     onChange={(e) => setAllianceName(e.target.value)}
-                    required
                   />
                 </div>
                 <div className="space-y-2">

@@ -10,12 +10,12 @@ export function FurnaceBadge({ level }: { level: string }) {
       variant="outline"
       className={
         isFC
-          ? "border-amber-400/45 bg-amber-500/12 text-amber-200 font-mono gap-1"
-          : "border-zinc-600/60 bg-zinc-800/80 text-zinc-200 font-mono gap-1"
+          ? "border-amber-300 bg-amber-50 text-amber-800 font-mono gap-1"
+          : "border-slate-300 bg-slate-100 text-slate-700 font-mono gap-1"
       }
     >
       <Flame
-        className={isFC ? "size-3 text-amber-400" : "size-3 text-zinc-400"}
+        className={isFC ? "size-3 text-amber-600" : "size-3 text-slate-500"}
         aria-hidden="true"
       />
       {level}
@@ -30,14 +30,14 @@ export function HeliosBadge({ status }: { status: HeliosStatus }) {
       variant="outline"
       className={
         unlocked
-          ? "border-sky-400/45 bg-sky-500/15 text-sky-200 gap-1"
-          : "border-zinc-700 bg-zinc-900/70 text-zinc-400 gap-1"
+          ? "border-sky-300 bg-sky-50 text-sky-800 gap-1"
+          : "border-slate-300 bg-slate-100 text-slate-600 gap-1"
       }
     >
       {unlocked ? (
-        <Snowflake className="size-3 text-sky-400" aria-hidden="true" />
+        <Snowflake className="size-3 text-sky-600" aria-hidden="true" />
       ) : (
-        <Lock className="size-3 text-zinc-500" aria-hidden="true" />
+        <Lock className="size-3 text-slate-400" aria-hidden="true" />
       )}
       {status}
     </Badge>
@@ -54,10 +54,10 @@ export function TroopTierBadge({
   const numeric = parseTroopTierNumber(tier);
   const style =
     numeric >= 11
-      ? "border-emerald-400/45 bg-emerald-500/15 text-emerald-200"
+      ? "border-emerald-300 bg-emerald-50 text-emerald-800"
       : numeric === 10
-      ? "border-amber-400/40 bg-amber-500/10 text-amber-200"
-      : "border-zinc-600/60 bg-zinc-800/70 text-zinc-300";
+      ? "border-sky-300 bg-sky-50 text-sky-800"
+      : "border-slate-300 bg-slate-100 text-slate-700";
 
   return (
     <Badge variant="outline" className={`${style} font-mono gap-1`}>
@@ -86,10 +86,10 @@ export function HeroStarBadge({ starLevel }: { starLevel: HeroStarLevel }) {
 export function HeroClassBadge({ heroClass }: { heroClass: TroopCategory }) {
   const style =
     heroClass === "Infantry"
-      ? "border-blue-400/35 bg-blue-500/10 text-blue-200"
+      ? "border-blue-300 bg-blue-50 text-blue-800"
       : heroClass === "Lancer"
-      ? "border-purple-400/35 bg-purple-500/10 text-purple-200"
-      : "border-rose-400/35 bg-rose-500/10 text-rose-200";
+      ? "border-indigo-300 bg-indigo-50 text-indigo-800"
+      : "border-rose-300 bg-rose-50 text-rose-800";
 
   return (
     <Badge variant="outline" className={`${style} gap-1 text-[11px]`}>

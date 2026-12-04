@@ -110,10 +110,10 @@ export default async function LeaderDashboardPage() {
         <Card className="border-border/80 bg-card/95">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <CardDescription>Helios Unlocked</CardDescription>
-            <Snowflake className="size-4 text-sky-400" aria-hidden="true" />
+            <Snowflake className="size-4 text-sky-600" aria-hidden="true" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold font-mono text-sky-300">
+            <div className="text-3xl font-bold font-mono text-sky-700">
               {stats.heliosUnlockedCount}
             </div>
             <p className="text-xs text-muted-foreground mt-1">

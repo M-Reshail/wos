@@ -73,14 +73,12 @@ export function MemberDirectory({
   furnaceLevels,
   troopTiers,
   isAdmin,
-  defaultAllianceName,
 }: {
   result: DirectoryResult;
   filters: DirectoryQueryInput;
   furnaceLevels: FurnaceLevelItem[];
   troopTiers: TroopTierItem[];
   isAdmin: boolean;
-  defaultAllianceName: string;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -97,7 +95,7 @@ export function MemberDirectory({
 
   const [newName, setNewName] = useState("");
   const [newGameId, setNewGameId] = useState("");
-  const [newAlliance, setNewAlliance] = useState(defaultAllianceName);
+  const [newAlliance, setNewAlliance] = useState("");
   const [newFurnace, setNewFurnace] = useState(defaultFurnace);
   const [newHelios, setNewHelios] = useState<HeliosStatus>("Not Unlocked");
   const [newInf, setNewInf] = useState(defaultTier);
@@ -247,12 +245,12 @@ export function MemberDirectory({
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label htmlFor="adm-new-alliance">Alliance Name</Label>
+                      <Label htmlFor="adm-new-alliance">Alliance Name (optional)</Label>
                       <Input
                         id="adm-new-alliance"
+                        placeholder="Leave empty until assigned"
                         value={newAlliance}
                         onChange={(e) => setNewAlliance(e.target.value)}
-                        required
                       />
                     </div>
 

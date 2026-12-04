@@ -234,7 +234,7 @@ export function UserManagementTable({
                         {u.is_active ? (
                           <Badge
                             variant="outline"
-                            className="border-emerald-400/40 bg-emerald-500/10 text-emerald-300 gap-1"
+                            className="border-emerald-300 bg-emerald-50 text-emerald-800 gap-1"
                           >
                             <CheckCircle2 className="size-3" />
                             Active

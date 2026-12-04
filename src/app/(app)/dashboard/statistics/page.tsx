@@ -106,7 +106,7 @@ export default async function AllianceStatisticsPage() {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
                 <span>Helios Adoption</span>
-                <span className="font-mono text-sky-300">
+                <span className="font-mono font-semibold text-sky-700">
                   {stats.totalMembers > 0
                     ? `${Math.round((stats.heliosUnlockedCount / stats.totalMembers) * 100)}%`
                     : "0%"}
@@ -225,7 +225,7 @@ export default async function AllianceStatisticsPage() {
                       </TableCell>
                       <TableCell className="text-right font-mono text-xs">
                         {member.hero_count}{" "}
-                        <span className="text-amber-300">
+                        <span className="text-amber-700 font-semibold">
                           ({member.max_star_heroes}★5)
                         </span>
                       </TableCell>

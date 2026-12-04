@@ -185,8 +185,8 @@ GRANT EXECUTE ON FUNCTION public.get_player_snapshot(UUID) TO authenticated;
 CREATE OR REPLACE FUNCTION public.create_player_profile_with_defaults(
   p_player_name TEXT,
   p_in_game_id TEXT,
-  p_alliance_name TEXT,
-  p_furnace_level TEXT,
+  p_alliance_name TEXT DEFAULT '',
+  p_furnace_level TEXT DEFAULT 'FC1',
   p_helios_status public.helios_state DEFAULT 'Not Unlocked',
   p_infantry_tier TEXT DEFAULT 'T9',
   p_lancer_tier TEXT DEFAULT 'T9',
@@ -255,7 +255,7 @@ BEGIN
     v_target_user_id,
     trim(p_player_name),
     trim(p_in_game_id),
-    trim(p_alliance_name),
+    trim(COALESCE(p_alliance_name, '')),
     p_furnace_level,
     p_helios_status,
     NULLIF(trim(COALESCE(p_avatar_url, '')), '')

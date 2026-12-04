@@ -48,41 +48,40 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Whiteout Survival Theme: Arctic Glacial Slate + Frost Cyan + Furnace Gold */
-:root,
-.dark {
-  --background: #08101a;
-  --foreground: #eef5fc;
-  --card: #0e1928;
-  --card-foreground: #eef5fc;
-  --popover: #111f31;
-  --popover-foreground: #eef5fc;
-  --primary: #eab308;
-  --primary-foreground: #09101a;
-  --secondary: #15253a;
-  --secondary-foreground: #dbeafe;
-  --muted: #122033;
-  --muted-foreground: #8fa6c2;
-  --accent: #1a2f4a;
-  --accent-foreground: #7dd3fc;
-  --destructive: #ef4444;
-  --border: #1f344d;
-  --input: #17283d;
-  --ring: #38bdf8;
-  --chart-1: #eab308;
-  --chart-2: #38bdf8;
-  --chart-3: #22c55e;
-  --chart-4: #a78bfa;
-  --chart-5: #f97316;
+/* Whiteout Survival Light Theme: Frost Snow White + Glacial Royal Blue + Furnace Amber */
+:root {
+  --background: #f3f8fd;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #0284c7;
+  --primary-foreground: #ffffff;
+  --secondary: #e6f1fc;
+  --secondary-foreground: #0c4a6e;
+  --muted: #edf4fb;
+  --muted-foreground: #475569;
+  --accent: #e0f2fe;
+  --accent-foreground: #0369a1;
+  --destructive: #dc2626;
+  --border: #cfe1f4;
+  --input: #c6daf0;
+  --ring: #0284c7;
+  --chart-1: #0284c7;
+  --chart-2: #0ea5e9;
+  --chart-3: #d97706;
+  --chart-4: #10b981;
+  --chart-5: #6366f1;
   --radius: 0.625rem;
-  --sidebar: #0a1421;
-  --sidebar-foreground: #e5effa;
-  --sidebar-primary: #eab308;
-  --sidebar-primary-foreground: #09101a;
-  --sidebar-accent: #142438;
-  --sidebar-accent-foreground: #7dd3fc;
-  --sidebar-border: #1b2f46;
-  --sidebar-ring: #38bdf8;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #0284c7;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e0f2fe;
+  --sidebar-accent-foreground: #0369a1;
+  --sidebar-border: #d3e4f5;
+  --sidebar-ring: #0284c7;
 }
 
 @layer base {
@@ -92,8 +91,8 @@
   body {
     @apply bg-background text-foreground;
     background-image:
-      radial-gradient(ellipse 85% 45% at 50% -10%, rgba(56, 189, 248, 0.11), transparent),
-      radial-gradient(ellipse 60% 35% at 85% 5%, rgba(234, 179, 8, 0.08), transparent);
+      radial-gradient(ellipse 85% 45% at 50% -10%, rgba(14, 165, 233, 0.12), transparent),
+      radial-gradient(ellipse 60% 35% at 85% 5%, rgba(56, 189, 248, 0.08), transparent);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -101,23 +100,23 @@
   }
   html {
     @apply font-sans;
-    color-scheme: dark;
+    color-scheme: light;
   }
 }
 
-/* Frost & Furnace subtle surface accents */
+/* Whiteout Survival Ice & Frost Surface Utilities */
 .gold-border-subtle {
-  border-color: rgba(234, 179, 8, 0.3);
+  border-color: rgba(2, 132, 199, 0.26);
 }
 
 .gold-glow-subtle {
   box-shadow:
-    0 0 0 1px rgba(56, 189, 248, 0.16),
-    0 12px 34px -12px rgba(56, 189, 248, 0.22),
-    0 8px 24px -14px rgba(234, 179, 8, 0.18);
+    0 0 0 1px rgba(2, 132, 199, 0.14),
+    0 16px 38px -14px rgba(14, 116, 214, 0.18),
+    0 6px 18px -10px rgba(15, 23, 42, 0.08);
 }
 
 .frost-panel {
-  background: linear-gradient(180deg, rgba(14, 25, 40, 0.88) 0%, rgba(9, 17, 28, 0.92) 100%);
-  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
 }

@@ -50,6 +50,32 @@ describe("Player profile and In-game ID schemas", () => {
       avatarUrl: "",
     });
     expect(valid.success).toBe(true);
+
+    const emptyAlliance = createPlayerProfileSchema.safeParse({
+      playerName: "FrostValkyrie",
+      inGameId: "433454545",
+      allianceName: "",
+      furnaceLevel: "FC7",
+      heliosStatus: "Not Unlocked",
+      infantryTier: "T10",
+      lancerTier: "T10",
+      marksmanTier: "T10",
+      avatarUrl: "",
+    });
+    expect(emptyAlliance.success).toBe(true);
+
+    const shortAlliance = createPlayerProfileSchema.safeParse({
+      playerName: "FrostValkyrie",
+      inGameId: "433454545",
+      allianceName: "A",
+      furnaceLevel: "FC7",
+      heliosStatus: "Not Unlocked",
+      infantryTier: "T10",
+      lancerTier: "T10",
+      marksmanTier: "T10",
+      avatarUrl: "",
+    });
+    expect(shortAlliance.success).toBe(false);
   });
 
   it("validates hero upsert payload", () => {

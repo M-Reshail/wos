@@ -229,9 +229,9 @@ export function AdminMemberEditor({
                 <Label htmlFor="adm-ed-alliance">Alliance</Label>
                 <Input
                   id="adm-ed-alliance"
+                  placeholder="Enter alliance name"
                   value={allianceName}
                   onChange={(e) => setAllianceName(e.target.value)}
-                  required
                 />
               </div>
             </div>
