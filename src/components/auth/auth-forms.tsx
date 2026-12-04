@@ -35,36 +35,48 @@ function AuthShell({
   footer?: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12">
-      <Link
-        href="/"
-        className="mb-6 flex items-center gap-3 text-foreground hover:opacity-90 transition-opacity"
-      >
-        <div className="flex size-10 items-center justify-center rounded-xl border border-primary/40 bg-primary/15 text-primary gold-glow-subtle">
-          <Snowflake className="size-5" aria-hidden="true" />
-        </div>
-        <div>
-          <span className="block text-base font-bold tracking-tight">
-            Whiteout Survival
-          </span>
-          <span className="block text-xs font-mono text-primary">
-            ALLIANCE COMMAND
-          </span>
-        </div>
-      </Link>
+    <div className="relative min-h-screen flex flex-col items-center justify-center px-4 py-12 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat scale-105"
+        style={{ backgroundImage: "url('/images/wos-landing-bg.jpg')" }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 bg-gradient-to-b from-[#060d16]/75 via-[#08101a]/70 to-[#060d16]/90"
+      />
 
-      <Card className="w-full max-w-md border-border/90 bg-card/95 gold-glow-subtle">
-        <CardHeader className="space-y-1.5">
-          <CardTitle className="text-xl font-bold">{title}</CardTitle>
-          <CardDescription>{description}</CardDescription>
-        </CardHeader>
-        <CardContent>{children}</CardContent>
-        {footer ? (
-          <CardFooter className="border-t border-border/70 pt-4 text-sm text-muted-foreground justify-center">
-            {footer}
-          </CardFooter>
-        ) : null}
-      </Card>
+      <div className="relative z-10 w-full flex flex-col items-center">
+        <Link
+          href="/"
+          className="mb-6 flex items-center gap-3 text-foreground hover:opacity-90 transition-opacity"
+        >
+          <div className="flex size-10 items-center justify-center rounded-xl border border-sky-400/40 bg-sky-500/15 text-sky-300 gold-glow-subtle">
+            <Snowflake className="size-5" aria-hidden="true" />
+          </div>
+          <div>
+            <span className="block text-base font-bold tracking-tight">
+              Whiteout Survival
+            </span>
+            <span className="block text-xs font-mono text-primary">
+              STATE 2977 • ALLIANCE COMMAND
+            </span>
+          </div>
+        </Link>
+
+        <Card className="w-full max-w-md border-sky-400/25 frost-panel gold-glow-subtle">
+          <CardHeader className="space-y-1.5">
+            <CardTitle className="text-xl font-bold">{title}</CardTitle>
+            <CardDescription>{description}</CardDescription>
+          </CardHeader>
+          <CardContent>{children}</CardContent>
+          {footer ? (
+            <CardFooter className="border-t border-border/70 pt-4 text-sm text-muted-foreground justify-center">
+              {footer}
+            </CardFooter>
+          ) : null}
+        </Card>
+      </div>
     </div>
   );
 }

@@ -60,7 +60,7 @@ SET label = EXCLUDED.label,
 
 -- 3. Default Alliance Settings
 INSERT INTO public.alliance_settings (id, alliance_name, alliance_tag, server_state)
-VALUES (1, 'Frostguard Vanguard', 'FGV', 'State #1024')
+VALUES (1, 'Frostguard Vanguard', 'FGV', 'State 2977')
 ON CONFLICT (id) DO NOTHING;
 
 -- 4. Whiteout Survival Hero Catalog (Gen 1 - Gen 6+)

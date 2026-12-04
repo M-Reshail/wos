@@ -20,7 +20,7 @@ const DEFAULT_ALLIANCE_SETTINGS: AllianceSettings = {
   id: 1,
   alliance_name: "Frostguard Vanguard",
   alliance_tag: "FGV",
-  server_state: "State #1024",
+  server_state: "State 2977",
   updated_by: null,
   updated_at: new Date(0).toISOString(),
 };

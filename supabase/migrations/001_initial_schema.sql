@@ -90,7 +90,7 @@ CREATE TABLE IF NOT EXISTS public.alliance_settings (
   id INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
   alliance_name TEXT NOT NULL DEFAULT 'Frostguard Vanguard',
   alliance_tag TEXT NOT NULL DEFAULT 'FGV',
-  server_state TEXT NOT NULL DEFAULT 'State #1024',
+  server_state TEXT NOT NULL DEFAULT 'State 2977',
   updated_by UUID REFERENCES public.users(id) ON DELETE SET NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );

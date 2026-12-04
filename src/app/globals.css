@@ -48,41 +48,41 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Dark Charcoal + Subtle Gold Command Palette */
+/* Whiteout Survival Theme: Arctic Glacial Slate + Frost Cyan + Furnace Gold */
 :root,
 .dark {
-  --background: #0c0e13;
-  --foreground: #f2f4f8;
-  --card: #13161e;
-  --card-foreground: #f2f4f8;
-  --popover: #171b25;
-  --popover-foreground: #f2f4f8;
-  --primary: #d4a843;
-  --primary-foreground: #11100a;
-  --secondary: #1b202c;
-  --secondary-foreground: #e2e8f0;
-  --muted: #181c26;
-  --muted-foreground: #96a0b5;
-  --accent: #222736;
-  --accent-foreground: #f5d06b;
-  --destructive: #dc4a4a;
-  --border: #252b3b;
-  --input: #232938;
-  --ring: #d4a843;
-  --chart-1: #d4a843;
+  --background: #08101a;
+  --foreground: #eef5fc;
+  --card: #0e1928;
+  --card-foreground: #eef5fc;
+  --popover: #111f31;
+  --popover-foreground: #eef5fc;
+  --primary: #eab308;
+  --primary-foreground: #09101a;
+  --secondary: #15253a;
+  --secondary-foreground: #dbeafe;
+  --muted: #122033;
+  --muted-foreground: #8fa6c2;
+  --accent: #1a2f4a;
+  --accent-foreground: #7dd3fc;
+  --destructive: #ef4444;
+  --border: #1f344d;
+  --input: #17283d;
+  --ring: #38bdf8;
+  --chart-1: #eab308;
   --chart-2: #38bdf8;
-  --chart-3: #10b981;
+  --chart-3: #22c55e;
   --chart-4: #a78bfa;
-  --chart-5: #f59e0b;
+  --chart-5: #f97316;
   --radius: 0.625rem;
-  --sidebar: #10131a;
-  --sidebar-foreground: #e7ebf2;
-  --sidebar-primary: #d4a843;
-  --sidebar-primary-foreground: #11100a;
-  --sidebar-accent: #1a1f2b;
-  --sidebar-accent-foreground: #f5d06b;
-  --sidebar-border: #222836;
-  --sidebar-ring: #d4a843;
+  --sidebar: #0a1421;
+  --sidebar-foreground: #e5effa;
+  --sidebar-primary: #eab308;
+  --sidebar-primary-foreground: #09101a;
+  --sidebar-accent: #142438;
+  --sidebar-accent-foreground: #7dd3fc;
+  --sidebar-border: #1b2f46;
+  --sidebar-ring: #38bdf8;
 }
 
 @layer base {
@@ -92,8 +92,8 @@
   body {
     @apply bg-background text-foreground;
     background-image:
-      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(212, 168, 67, 0.08), transparent),
-      radial-gradient(ellipse 50% 35% at 90% 10%, rgba(56, 189, 248, 0.05), transparent);
+      radial-gradient(ellipse 85% 45% at 50% -10%, rgba(56, 189, 248, 0.11), transparent),
+      radial-gradient(ellipse 60% 35% at 85% 5%, rgba(234, 179, 8, 0.08), transparent);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -105,11 +105,19 @@
   }
 }
 
-/* Subtle metallic gold surface accent utilities */
+/* Frost & Furnace subtle surface accents */
 .gold-border-subtle {
-  border-color: rgba(212, 168, 67, 0.25);
+  border-color: rgba(234, 179, 8, 0.3);
 }
 
 .gold-glow-subtle {
-  box-shadow: 0 0 0 1px rgba(212, 168, 67, 0.16), 0 10px 30px -12px rgba(212, 168, 67, 0.14);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.16),
+    0 12px 34px -12px rgba(56, 189, 248, 0.22),
+    0 8px 24px -14px rgba(234, 179, 8, 0.18);
+}
+
+.frost-panel {
+  background: linear-gradient(180deg, rgba(14, 25, 40, 0.88) 0%, rgba(9, 17, 28, 0.92) 100%);
+  backdrop-filter: blur(14px);
 }
