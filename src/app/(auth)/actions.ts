@@ -79,12 +79,20 @@ export async function loginAction(input: {
     .eq("id", data.user.id)
     .maybeSingle();
 
-  if (profileErr || !userRow) {
+  if (profileErr) {
+    await supabase.auth.signOut();
+    return {
+      ok: false,
+      message: `Database error (${profileErr.message}). Ensure migrations 001–004 are applied in Supabase SQL Editor.`,
+    };
+  }
+
+  if (!userRow) {
     await supabase.auth.signOut();
     return {
       ok: false,
       message:
-        "Account record not initialized in database. Ensure Supabase migrations are applied.",
+        "Account record not initialized in database. Ensure Supabase migrations (001–004) are applied.",
     };
   }
 
