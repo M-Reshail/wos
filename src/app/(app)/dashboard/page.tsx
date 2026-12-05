@@ -28,7 +28,6 @@ import {
 import {
   FurnaceBadge,
   HeliosBadge,
-  TroopTierBadge,
 } from "@/components/shared/game-badges";
 import { EmptyState } from "@/components/shared/empty-state";
 import { requireRoleContext } from "@/lib/auth/session";
@@ -75,88 +74,81 @@ export default async function LeaderDashboardPage() {
         </div>
       </div>
 
-      {/* Primary KPI Row */}
-      <div className="grid gap-3 sm:gap-4 grid-cols-2 lg:grid-cols-4">
-        <Card className="border-border/80 bg-card/95 gold-border-subtle">
-          <CardHeader className="pb-2 flex flex-row items-center justify-between">
-            <CardDescription>Total Members</CardDescription>
-            <Users className="size-4 text-primary" aria-hidden="true" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold font-mono">{stats.totalMembers}</div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Active registered alliance profiles
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-border/80 bg-card/95">
-          <CardHeader className="pb-2 flex flex-row items-center justify-between">
-            <CardDescription>Average Furnace</CardDescription>
-            <Flame className="size-4 text-amber-400" aria-hidden="true" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold font-mono text-primary">
-              {stats.averageFurnaceLabel}
+      {/* Single Alliance Overview Card */}
+      <Card className="border-border/80 bg-card/95 gold-border-subtle">
+        <CardHeader className="pb-3 flex flex-row items-center justify-between gap-2">
+          <div>
+            <CardTitle className="text-base sm:text-lg flex items-center gap-2">
+              <Users className="size-4 sm:size-5 text-primary" aria-hidden="true" />
+              Alliance Overview
+            </CardTitle>
+            <CardDescription className="text-xs mt-0.5">
+              Registered members and Helios (T11+) readiness by troop type
+            </CardDescription>
+          </div>
+          {stats.averageFurnaceLabel !== "—" ? (
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-muted/50 px-2.5 py-1 text-xs font-mono shrink-0">
+              <Flame className="size-3.5 text-amber-400" aria-hidden="true" />
+              <span className="text-muted-foreground hidden sm:inline">Avg Furnace:</span>
+              <span className="font-semibold text-primary">
+                {stats.averageFurnaceLabel}
+              </span>
             </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              {stats.averageFurnaceRank > 0
-                ? `Scale index ${stats.averageFurnaceRank} / 40`
-                : "No members recorded"}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-border/80 bg-card/95">
-          <CardHeader className="pb-2 flex flex-row items-center justify-between">
-            <CardDescription>Helios Unlocked</CardDescription>
-            <Snowflake className="size-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold font-mono text-sky-700 dark:text-sky-300">
-              {stats.heliosUnlockedCount}
+          ) : null}
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="rounded-lg border border-border/75 bg-muted/30 p-3.5">
+              <div className="flex items-center justify-between gap-1 text-xs text-muted-foreground">
+                <span>Total Members</span>
+                <Users className="size-3.5 text-primary shrink-0" aria-hidden="true" />
+              </div>
+              <div className="mt-1.5 text-2xl sm:text-3xl font-bold font-mono">
+                {stats.totalMembers}
+              </div>
             </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              {stats.totalMembers > 0
-                ? `${Math.round((stats.heliosUnlockedCount / stats.totalMembers) * 100)}% of alliance`
-                : "0% of alliance"}
-            </p>
-          </CardContent>
-        </Card>
 
-        <Card className="border-border/80 bg-card/95">
-          <CardHeader className="pb-2 flex flex-row items-center justify-between">
-            <CardDescription>Without Helios</CardDescription>
-            <Snowflake className="size-4 text-muted-foreground" aria-hidden="true" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold font-mono">
-              {stats.heliosNotUnlockedCount}
+            <div className="rounded-lg border border-border/75 bg-muted/30 p-3.5">
+              <div className="flex items-center justify-between gap-1 text-xs text-muted-foreground">
+                <span>Helios Infantry</span>
+                <Snowflake
+                  className="size-3.5 text-sky-600 dark:text-sky-400 shrink-0"
+                  aria-hidden="true"
+                />
+              </div>
+              <div className="mt-1.5 text-2xl sm:text-3xl font-bold font-mono text-sky-700 dark:text-sky-300">
+                {stats.heliosInfantryCount}
+              </div>
             </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Progressing toward Helios lab
-            </p>
-          </CardContent>
-        </Card>
-      </div>
 
-      {/* Troop Tier Breakdown Cards */}
-      <div className="grid gap-4 md:grid-cols-3">
-        {stats.tierCounts.map((tier) => (
-          <Card key={tier.code} className="border-border/80 bg-card/90">
-            <CardHeader className="pb-2 flex flex-row items-center justify-between">
-              <CardTitle className="text-base">{tier.code} Members</CardTitle>
-              <TroopTierBadge tier={tier.code} />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold font-mono">{tier.count}</div>
-              <p className="text-xs text-muted-foreground mt-1">
-                Members whose highest unlocked troop tier is {tier.code}
-              </p>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+            <div className="rounded-lg border border-border/75 bg-muted/30 p-3.5">
+              <div className="flex items-center justify-between gap-1 text-xs text-muted-foreground">
+                <span>Helios Lancer</span>
+                <Snowflake
+                  className="size-3.5 text-sky-600 dark:text-sky-400 shrink-0"
+                  aria-hidden="true"
+                />
+              </div>
+              <div className="mt-1.5 text-2xl sm:text-3xl font-bold font-mono text-sky-700 dark:text-sky-300">
+                {stats.heliosLancerCount}
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-border/75 bg-muted/30 p-3.5">
+              <div className="flex items-center justify-between gap-1 text-xs text-muted-foreground">
+                <span>Helios Marksman</span>
+                <Snowflake
+                  className="size-3.5 text-sky-600 dark:text-sky-400 shrink-0"
+                  aria-hidden="true"
+                />
+              </div>
+              <div className="mt-1.5 text-2xl sm:text-3xl font-bold font-mono text-sky-700 dark:text-sky-300">
+                {stats.heliosMarksmanCount}
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Troop Category Matrix + Recently Updated */}
       <div className="grid gap-6 lg:grid-cols-3">

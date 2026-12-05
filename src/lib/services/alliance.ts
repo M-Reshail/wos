@@ -4,6 +4,7 @@ import {
   computeAverageFurnace,
   getHighestTroopTier,
   HERO_STAR_SCORE,
+  parseTroopTierNumber,
 } from "@/lib/constants/game";
 import { getGameCatalogs } from "@/lib/services/catalog";
 import { getMemberDetailById } from "@/lib/services/player";
@@ -253,6 +254,16 @@ export async function getAllianceOverviewStats(): Promise<AllianceOverviewStats>
   ).length;
   const heliosNotUnlockedCount = members.length - heliosUnlockedCount;
 
+  const heliosInfantryCount = members.filter(
+    (m) => parseTroopTierNumber(m.infantry_tier) >= 11
+  ).length;
+  const heliosLancerCount = members.filter(
+    (m) => parseTroopTierNumber(m.lancer_tier) >= 11
+  ).length;
+  const heliosMarksmanCount = members.filter(
+    (m) => parseTroopTierNumber(m.marksman_tier) >= 11
+  ).length;
+
   // Count members by peak unlocked troop tier across active catalog tiers
   const tierCounts = troopTiers.map((tier) => ({
     code: tier.code,
@@ -303,6 +314,9 @@ export async function getAllianceOverviewStats(): Promise<AllianceOverviewStats>
     averageFurnaceRank: avgFurnace.averageRank,
     heliosUnlockedCount,
     heliosNotUnlockedCount,
+    heliosInfantryCount,
+    heliosLancerCount,
+    heliosMarksmanCount,
     tierCounts,
     troopBreakdown,
     furnaceDistribution,

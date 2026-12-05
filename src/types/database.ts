@@ -187,6 +187,9 @@ export interface AllianceOverviewStats {
   averageFurnaceRank: number;
   heliosUnlockedCount: number;
   heliosNotUnlockedCount: number;
+  heliosInfantryCount: number;
+  heliosLancerCount: number;
+  heliosMarksmanCount: number;
   tierCounts: Array<{ code: string; label: string; count: number }>;
   troopBreakdown: Array<{
     troopType: TroopCategory;
