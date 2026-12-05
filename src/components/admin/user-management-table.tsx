@@ -161,8 +161,121 @@ export function UserManagementTable({
             />
           </div>
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="overflow-x-auto">
+        <CardContent className="p-3.5 sm:p-0">
+          <div className="md:hidden space-y-3">
+            {filtered.map((u) => {
+              const isSelf = u.id === currentAdminId;
+              const isOwner = u.role === "admin";
+              const busy = busyUserId === u.id;
+              return (
+                <div
+                  key={u.id}
+                  className="rounded-lg border border-border/75 bg-background/60 p-3.5 space-y-3"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-sm truncate">
+                        {u.full_name || "Unnamed User"}
+                      </p>
+                      <p className="text-xs font-mono text-muted-foreground">
+                        ID: {u.in_game_id}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap justify-end gap-1.5 shrink-0">
+                      <RoleBadge role={u.role} />
+                      {u.is_active ? (
+                        <Badge
+                          variant="outline"
+                          className="border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-400/40 dark:bg-emerald-500/10 dark:text-emerald-300 gap-1"
+                        >
+                          <CheckCircle2 className="size-3" />
+                          Active
+                        </Badge>
+                      ) : (
+                        <Badge
+                          variant="outline"
+                          className="border-destructive/40 bg-destructive/10 text-destructive gap-1"
+                        >
+                          <UserX className="size-3" />
+                          Suspended
+                        </Badge>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="text-xs rounded-md bg-muted/40 px-2.5 py-2 flex items-center justify-between gap-2">
+                    <span className="text-muted-foreground shrink-0">Profile:</span>
+                    {u.linked_profile ? (
+                      <Link
+                        href={`/dashboard/members/${u.linked_profile.id}`}
+                        className="text-primary hover:underline font-medium truncate"
+                      >
+                        {u.linked_profile.player_name} (#{u.linked_profile.in_game_id})
+                      </Link>
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <span className="text-muted-foreground">Unlinked</span>
+                        {unlinkedProfiles.length > 0 ? (
+                          <Button
+                            type="button"
+                            size="xs"
+                            variant="outline"
+                            className="gap-1"
+                            onClick={() => {
+                              setLinkModalUser(u);
+                              setSelectedProfileId(unlinkedProfiles[0]?.id ?? "");
+                            }}
+                          >
+                            <Link2 className="size-3" />
+                            Link
+                          </Button>
+                        ) : null}
+                      </div>
+                    )}
+                  </div>
+
+                  {isSelf || isOwner ? (
+                    <p className="text-xs text-muted-foreground">Protected Owner</p>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => {
+                          setResetModalUser(u);
+                          setTempPassword("");
+                        }}
+                        className="gap-1.5 w-full"
+                      >
+                        <KeyRound className="size-3.5 text-primary" />
+                        Reset Pass
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant={u.is_active ? "outline" : "default"}
+                        disabled={busy}
+                        onClick={() => handleToggleActive(u)}
+                        className="gap-1.5 w-full"
+                      >
+                        {busy ? (
+                          <Loader2 className="size-3.5 animate-spin" />
+                        ) : u.is_active ? (
+                          <ShieldBan className="size-3.5 text-destructive" />
+                        ) : (
+                          <ShieldCheck className="size-3.5" />
+                        )}
+                        {u.is_active ? "Suspend" : "Activate"}
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="hidden md:block overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow className="border-border/70">

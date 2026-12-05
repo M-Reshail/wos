@@ -235,7 +235,11 @@ export function SystemSettingsManager({
               />
             </div>
             <div className="sm:col-span-4">
-              <Button type="submit" disabled={savingSettings} className="gap-2 font-semibold">
+              <Button
+                type="submit"
+                disabled={savingSettings}
+                className="w-full sm:w-auto gap-2 font-semibold"
+              >
                 {savingSettings ? (
                   <Loader2 className="size-4 animate-spin" />
                 ) : (
@@ -320,7 +324,11 @@ export function SystemSettingsManager({
               </Select>
             </div>
             <div className="sm:col-span-5">
-              <Button type="submit" disabled={addingHero} className="gap-1.5 font-semibold">
+              <Button
+                type="submit"
+                disabled={addingHero}
+                className="w-full sm:w-auto gap-1.5 font-semibold"
+              >
                 {addingHero ? (
                   <Loader2 className="size-4 animate-spin" />
                 ) : (
@@ -331,7 +339,37 @@ export function SystemSettingsManager({
             </div>
           </form>
 
-          <div className="rounded-md border border-border/70 max-h-80 overflow-y-auto">
+          <div className="md:hidden space-y-2.5 max-h-80 overflow-y-auto pr-1">
+            {heroes.map((hero) => (
+              <div
+                key={hero.id}
+                className="flex items-center justify-between gap-3 rounded-lg border border-border/75 bg-background/60 p-3"
+              >
+                <div className="min-w-0 space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium text-sm truncate">{hero.name}</span>
+                    <Badge variant="outline" className="text-[10px]">
+                      {hero.rarity}
+                    </Badge>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs text-muted-foreground">
+                      Gen {hero.generation}
+                    </span>
+                    <HeroClassBadge heroClass={hero.hero_class} />
+                  </div>
+                </div>
+                <Switch
+                  checked={hero.is_active}
+                  disabled={togglingHeroId === hero.id}
+                  onCheckedChange={() => handleToggleHero(hero)}
+                  aria-label={`Toggle ${hero.name} availability`}
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden md:block rounded-md border border-border/70 max-h-80 overflow-y-auto">
             <Table>
               <TableHeader>
                 <TableRow className="border-border/70">
@@ -426,7 +464,13 @@ export function SystemSettingsManager({
                 />
               </div>
               <div className="sm:col-span-3">
-                <Button type="submit" size="sm" variant="outline" disabled={addingTier}>
+                <Button
+                  type="submit"
+                  size="sm"
+                  variant="outline"
+                  disabled={addingTier}
+                  className="w-full sm:w-auto"
+                >
                   <Plus className="size-3.5 mr-1.5" />
                   Add Troop Tier
                 </Button>
@@ -489,7 +533,13 @@ export function SystemSettingsManager({
                 />
               </div>
               <div className="sm:col-span-3">
-                <Button type="submit" size="sm" variant="outline" disabled={addingFurnace}>
+                <Button
+                  type="submit"
+                  size="sm"
+                  variant="outline"
+                  disabled={addingFurnace}
+                  className="w-full sm:w-auto"
+                >
                   <Plus className="size-3.5 mr-1.5" />
                   Add Furnace Level
                 </Button>

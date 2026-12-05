@@ -42,7 +42,7 @@ function AuthShell({
   footer?: React.ReactNode;
 }) {
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center px-4 py-12 overflow-hidden bg-sky-50 dark:bg-[#08101a]">
+    <div className="relative min-h-screen flex flex-col items-center justify-center px-3.5 py-8 sm:px-4 sm:py-12 overflow-hidden bg-sky-50 dark:bg-[#08101a]">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat scale-105 brightness-110 saturate-110 dark:brightness-90 dark:saturate-100"
@@ -55,8 +55,8 @@ function AuthShell({
 
       <Snowfall3D />
 
-      <div className="fixed top-5 right-5 z-20">
-        <ThemeToggle className="size-9 bg-white/90 dark:bg-[#0c1726]/85 border-sky-200 dark:border-sky-400/25 backdrop-blur-md shadow-sm" />
+      <div className="fixed top-3.5 right-3.5 sm:top-5 sm:right-5 z-20">
+        <ThemeToggle className="bg-white/90 dark:bg-[#0c1726]/85 border-sky-200 dark:border-sky-400/25 backdrop-blur-md shadow-sm" />
       </div>
 
       <div className="relative z-10 w-full flex flex-col items-center">
@@ -207,7 +207,7 @@ export function LoginForm({
           />
         </div>
 
-        <Button type="submit" className="w-full font-semibold" disabled={submitting}>
+        <Button type="submit" className="w-full h-11 sm:h-10 font-semibold" disabled={submitting}>
           {submitting ? (
             <>
               <Loader2 className="mr-2 size-4 animate-spin" />
@@ -346,7 +346,7 @@ export function RegisterForm({ supabaseConfigured }: { supabaseConfigured: boole
           />
         </div>
 
-        <Button type="submit" className="w-full font-semibold" disabled={submitting}>
+        <Button type="submit" className="w-full h-11 sm:h-10 font-semibold" disabled={submitting}>
           {submitting ? (
             <>
               <Loader2 className="mr-2 size-4 animate-spin" />

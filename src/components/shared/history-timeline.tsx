@@ -172,7 +172,7 @@ export function HistoryTimeline({
                   type="button"
                   size="sm"
                   variant="outline"
-                  className="h-7 text-xs gap-1.5 border-primary/25 hover:border-primary/50"
+                  className="w-full sm:w-auto text-xs gap-1.5 border-primary/25 hover:border-primary/50"
                   onClick={() => setSelectedBatch(batch)}
                 >
                   <Layers className="size-3.5 text-primary" aria-hidden="true" />
@@ -181,7 +181,35 @@ export function HistoryTimeline({
               ) : null}
             </CardHeader>
             <CardContent className="pt-0">
-              <div className="rounded-md border border-border/70 overflow-x-auto">
+              <div className="md:hidden space-y-2">
+                {batch.items.map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded-lg border border-border/70 bg-muted/25 p-2.5 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-medium text-sm text-foreground">
+                        {item.field_name}
+                      </span>
+                      <CategoryBadge category={item.field_category} />
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+                      <span className="text-muted-foreground break-all">
+                        {item.previous_value ?? "—"}
+                      </span>
+                      <ArrowRight
+                        className="size-3 text-primary/70 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span className="font-semibold text-primary break-all">
+                        {item.new_value ?? "—"}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="hidden md:block rounded-md border border-border/70 overflow-x-auto">
                 <Table>
                   <TableHeader>
                     <TableRow className="border-border/70 hover:bg-transparent">
@@ -271,7 +299,32 @@ export function CompactHistoryTable({
         <CardTitle className="text-base">Recent Field Changes</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="rounded-md border border-border/70 overflow-x-auto">
+        <div className="md:hidden space-y-2">
+          {entries.slice(0, 10).map((item) => (
+            <div
+              key={item.id}
+              className="rounded-lg border border-border/70 bg-muted/25 p-2.5 space-y-1"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-medium">{item.field_name}</span>
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  {formatDateTime(item.created_at)}
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+                <span className="text-muted-foreground">
+                  {item.previous_value ?? "—"}
+                </span>
+                <ArrowRight className="size-3 text-primary/70 shrink-0" aria-hidden="true" />
+                <span className="font-semibold text-primary">
+                  {item.new_value ?? "—"}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="hidden md:block rounded-md border border-border/70 overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow className="border-border/70">

@@ -161,7 +161,7 @@ export function PlayerProfileView({
     <div className="space-y-6">
       {/* Header Banner */}
       <Card className="border-border/90 bg-card/95 gold-glow-subtle">
-        <CardContent className="p-6">
+        <CardContent className="p-4 sm:p-6">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-4">
               <Avatar className="size-16 border-2 border-primary/40">
@@ -228,7 +228,7 @@ export function PlayerProfileView({
                 className="pl-9"
               />
             </div>
-            <Button type="submit" variant="outline" disabled={searching}>
+            <Button type="submit" variant="outline" disabled={searching} className="w-full sm:w-auto">
               {searching ? "Searching..." : "Locate My Profile"}
             </Button>
           </form>
@@ -386,7 +386,7 @@ export function PlayerProfileView({
                 </div>
               </div>
 
-              <Button type="submit" disabled={saving} className="font-semibold gap-2">
+              <Button type="submit" disabled={saving} className="w-full sm:w-auto font-semibold gap-2">
                 {saving ? (
                   <>
                     <Loader2 className="size-4 animate-spin" />

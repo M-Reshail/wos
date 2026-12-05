@@ -116,7 +116,7 @@ export function InGameIdField({
             {matchingAccounts.map((acc) => (
               <li
                 key={acc.inGameId}
-                className="flex items-center justify-between gap-2 px-2.5 py-1.5 hover:bg-accent/70 transition-colors"
+                className="flex items-center justify-between gap-2 px-2 py-1 hover:bg-accent/70 transition-colors"
               >
                 <button
                   type="button"
@@ -126,7 +126,7 @@ export function InGameIdField({
                     setOpen(false);
                     onSelectSaved?.();
                   }}
-                  className="flex flex-1 items-center gap-2 text-left text-sm cursor-pointer"
+                  className="flex flex-1 min-h-10 items-center gap-2 rounded px-1.5 py-1.5 text-left text-sm cursor-pointer"
                 >
                   <User className="size-3.5 text-primary shrink-0" aria-hidden="true" />
                   <span className="font-mono font-semibold text-foreground">
@@ -143,9 +143,9 @@ export function InGameIdField({
                   aria-label={`Forget ${acc.inGameId}`}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => removeRecentAccount(acc.inGameId)}
-                  className="rounded p-1 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                  className="flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                 >
-                  <X className="size-3.5" aria-hidden="true" />
+                  <X className="size-4" aria-hidden="true" />
                 </button>
               </li>
             ))}

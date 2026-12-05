@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -20,6 +20,16 @@ export const metadata: Metadata = {
   title: "Whiteout Survival — State 2977 Alliance Command",
   description:
     "Centralized alliance member management, hero roster, troop tier, Helios unlock, and progression tracking system for Whiteout Survival State 2977.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f8fd" },
+    { media: "(prefers-color-scheme: dark)", color: "#08101a" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

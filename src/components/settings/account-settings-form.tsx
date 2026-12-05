@@ -110,7 +110,7 @@ export function AccountSettingsForm({
                 required
               />
             </div>
-            <Button type="submit" disabled={savingName} className="gap-2">
+            <Button type="submit" disabled={savingName} className="w-full sm:w-auto gap-2">
               {savingName ? (
                 <Loader2 className="size-4 animate-spin" />
               ) : (
@@ -156,7 +156,7 @@ export function AccountSettingsForm({
                 required
               />
             </div>
-            <Button type="submit" variant="outline" disabled={savingPass}>
+            <Button type="submit" variant="outline" disabled={savingPass} className="w-full sm:w-auto">
               {savingPass ? (
                 <>
                   <Loader2 className="mr-2 size-4 animate-spin" />

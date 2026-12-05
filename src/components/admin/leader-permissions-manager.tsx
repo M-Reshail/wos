@@ -83,8 +83,87 @@ export function LeaderPermissionsManager({
             initial system owner holds Admin privileges.
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="overflow-x-auto">
+        <CardContent className="p-3.5 sm:p-0">
+          <div className="md:hidden space-y-3">
+            {users.map((u) => {
+              const busy = busyUserId === u.id;
+              return (
+                <div
+                  key={u.id}
+                  className="rounded-lg border border-border/75 bg-background/60 p-3.5 space-y-3"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-sm truncate">
+                        {u.full_name || "Unnamed"}
+                      </p>
+                      <p className="text-xs font-mono text-muted-foreground">
+                        ID: {u.in_game_id}
+                        {u.linked_profile ? ` • ${u.linked_profile.player_name}` : ""}
+                      </p>
+                    </div>
+                    <RoleBadge role={u.role} />
+                  </div>
+
+                  {u.role === "admin" ? (
+                    <Badge
+                      variant="outline"
+                      className="border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/40 dark:bg-amber-500/15 dark:text-amber-300 text-xs"
+                    >
+                      System Owner
+                    </Badge>
+                  ) : (
+                    <div className="space-y-2">
+                      <Input
+                        value={reasonByUser[u.id] ?? ""}
+                        onChange={(e) =>
+                          setReasonByUser((prev) => ({
+                            ...prev,
+                            [u.id]: e.target.value,
+                          }))
+                        }
+                        placeholder="Audit note (e.g. Promoted to R4 officer)"
+                      />
+                      {u.role === "player" ? (
+                        <Button
+                          type="button"
+                          size="sm"
+                          disabled={busy}
+                          onClick={() => handleRoleChange(u, "leader")}
+                          className="gap-1.5 font-semibold w-full"
+                        >
+                          {busy ? (
+                            <Loader2 className="size-3.5 animate-spin" />
+                          ) : (
+                            <Shield className="size-3.5" />
+                          )}
+                          Grant Leader
+                        </Button>
+                      ) : (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          disabled={busy}
+                          onClick={() => handleRoleChange(u, "player")}
+                          className="gap-1.5 text-destructive border-destructive/30 hover:bg-destructive/10 w-full"
+                        >
+                          {busy ? (
+                            <Loader2 className="size-3.5 animate-spin" />
+                          ) : (
+                            <ShieldOff className="size-3.5" />
+                          )}
+                          Revoke Leader
+                        </Button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="hidden md:block overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow className="border-border/70">
@@ -188,52 +267,79 @@ export function LeaderPermissionsManager({
             Role Assignment Audit Trail
           </CardTitle>
         </CardHeader>
-        <CardContent className="p-0">
+        <CardContent className="p-3.5 sm:p-0">
           {auditRows.length === 0 ? (
-            <p className="p-6 text-sm text-muted-foreground">
+            <p className="p-3 sm:p-6 text-sm text-muted-foreground">
               No role changes recorded yet.
             </p>
           ) : (
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow className="border-border/70">
-                    <TableHead>Date</TableHead>
-                    <TableHead>User</TableHead>
-                    <TableHead>Previous</TableHead>
-                    <TableHead>New Role</TableHead>
-                    <TableHead>Assigned By</TableHead>
-                    <TableHead>Reason</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {auditRows.map((row) => (
-                    <TableRow key={row.id} className="border-border/60">
-                      <TableCell className="font-mono text-xs text-muted-foreground whitespace-nowrap">
-                        {formatDateTime(row.created_at)}
-                      </TableCell>
-                      <TableCell className="text-sm font-medium font-mono">
+            <>
+              <div className="md:hidden space-y-2.5">
+                {auditRows.map((row) => (
+                  <div
+                    key={row.id}
+                    className="rounded-lg border border-border/75 bg-background/60 p-3 space-y-1.5 text-xs"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono font-semibold text-foreground truncate">
                         {row.target_name
                           ? `${row.target_name} (#${row.target_in_game_id})`
                           : `#${row.target_in_game_id}`}
-                      </TableCell>
-                      <TableCell className="font-mono text-xs text-muted-foreground">
-                        {row.previous_role ?? "—"}
-                      </TableCell>
-                      <TableCell>
-                        <RoleBadge role={row.new_role} />
-                      </TableCell>
-                      <TableCell className="text-xs font-mono text-muted-foreground">
-                        {row.assigned_by_label ?? "System"}
-                      </TableCell>
-                      <TableCell className="text-xs text-muted-foreground">
-                        {row.reason ?? "—"}
-                      </TableCell>
+                      </span>
+                      <RoleBadge role={row.new_role} />
+                    </div>
+                    <p className="font-mono text-muted-foreground">
+                      {formatDateTime(row.created_at)} • prev: {row.previous_role ?? "—"}
+                    </p>
+                    <p className="text-muted-foreground">
+                      By {row.assigned_by_label ?? "System"}
+                      {row.reason ? ` — "${row.reason}"` : ""}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="hidden md:block overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="border-border/70">
+                      <TableHead>Date</TableHead>
+                      <TableHead>User</TableHead>
+                      <TableHead>Previous</TableHead>
+                      <TableHead>New Role</TableHead>
+                      <TableHead>Assigned By</TableHead>
+                      <TableHead>Reason</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
+                  </TableHeader>
+                  <TableBody>
+                    {auditRows.map((row) => (
+                      <TableRow key={row.id} className="border-border/60">
+                        <TableCell className="font-mono text-xs text-muted-foreground whitespace-nowrap">
+                          {formatDateTime(row.created_at)}
+                        </TableCell>
+                        <TableCell className="text-sm font-medium font-mono">
+                          {row.target_name
+                            ? `${row.target_name} (#${row.target_in_game_id})`
+                            : `#${row.target_in_game_id}`}
+                        </TableCell>
+                        <TableCell className="font-mono text-xs text-muted-foreground">
+                          {row.previous_role ?? "—"}
+                        </TableCell>
+                        <TableCell>
+                          <RoleBadge role={row.new_role} />
+                        </TableCell>
+                        <TableCell className="text-xs font-mono text-muted-foreground">
+                          {row.assigned_by_label ?? "System"}
+                        </TableCell>
+                        <TableCell className="text-xs text-muted-foreground">
+                          {row.reason ?? "—"}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </>
           )}
         </CardContent>
       </Card>

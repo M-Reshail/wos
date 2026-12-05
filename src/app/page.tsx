@@ -38,40 +38,40 @@ async function HomeSessionGate() {
       <Snowfall3D />
 
       {/* Top State Banner */}
-      <header className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 rounded-xl bg-white/85 dark:bg-[#0c1726]/85 px-3.5 py-2 border border-sky-200/90 dark:border-sky-400/25 shadow-sm backdrop-blur-md">
-          <div className="flex size-9 items-center justify-center rounded-lg bg-sky-600 dark:bg-sky-500/20 dark:border dark:border-sky-400/35 text-white dark:text-sky-300 shadow-sm">
-            <Snowflake className="size-5" aria-hidden="true" />
+      <header className="relative z-10 max-w-6xl w-full mx-auto px-3.5 pt-4 sm:px-6 sm:pt-6 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5 sm:gap-3 rounded-xl bg-white/85 dark:bg-[#0c1726]/85 px-2.5 py-1.5 sm:px-3.5 sm:py-2 border border-sky-200/90 dark:border-sky-400/25 shadow-sm backdrop-blur-md min-w-0">
+          <div className="flex size-8 sm:size-9 shrink-0 items-center justify-center rounded-lg bg-sky-600 dark:bg-sky-500/20 dark:border dark:border-sky-400/35 text-white dark:text-sky-300 shadow-sm">
+            <Snowflake className="size-4 sm:size-5" aria-hidden="true" />
           </div>
-          <div>
-            <span className="text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100 block">
+          <div className="min-w-0">
+            <span className="text-xs sm:text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100 block truncate">
               Whiteout Survival
             </span>
-            <span className="text-[11px] font-mono font-semibold text-sky-700 dark:text-amber-300 block">
+            <span className="text-[10px] sm:text-[11px] font-mono font-semibold text-sky-700 dark:text-amber-300 block truncate">
               ALLIANCE COMMAND
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <Badge
             variant="outline"
-            className="border-amber-300 dark:border-amber-400/45 bg-white/90 dark:bg-[#0c1726]/85 text-amber-800 dark:text-amber-300 font-mono text-xs font-semibold px-3.5 py-1.5 shadow-sm backdrop-blur-md gap-1.5"
+            className="border-amber-300 dark:border-amber-400/45 bg-white/90 dark:bg-[#0c1726]/85 text-amber-800 dark:text-amber-300 font-mono text-[11px] sm:text-xs font-semibold px-2.5 py-1 sm:px-3.5 sm:py-1.5 shadow-sm backdrop-blur-md gap-1 sm:gap-1.5"
           >
-            <Flame className="size-3.5 text-amber-500 dark:text-amber-400" aria-hidden="true" />
+            <Flame className="size-3 sm:size-3.5 text-amber-500 dark:text-amber-400" aria-hidden="true" />
             State 2977
           </Badge>
-          <ThemeToggle className="size-9 bg-white/90 dark:bg-[#0c1726]/85 border-sky-200 dark:border-sky-400/25 backdrop-blur-md shadow-sm" />
+          <ThemeToggle className="bg-white/90 dark:bg-[#0c1726]/85 border-sky-200 dark:border-sky-400/25 backdrop-blur-md shadow-sm" />
         </div>
       </header>
 
       {/* Centered State 2977 Header + Adaptive Sign In / Register Card */}
-      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-10">
-        <div className="text-center mb-5 space-y-2">
-          <span className="inline-block rounded-full bg-white/85 dark:bg-[#0c1726]/85 border border-sky-200 dark:border-sky-400/30 px-3.5 py-1 text-xs font-mono font-semibold uppercase tracking-[0.2em] text-sky-800 dark:text-sky-300 shadow-sm backdrop-blur-md">
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-3.5 py-5 sm:px-4 sm:py-10">
+        <div className="text-center mb-4 sm:mb-5 space-y-1.5 sm:space-y-2">
+          <span className="inline-block rounded-full bg-white/85 dark:bg-[#0c1726]/85 border border-sky-200 dark:border-sky-400/30 px-3 py-0.5 sm:px-3.5 sm:py-1 text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-sky-800 dark:text-sky-300 shadow-sm backdrop-blur-md">
             Whiteout Survival • State 2977
           </span>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.95)] dark:drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.95)] dark:drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
             State 2977 Alliance Portal
           </h1>
         </div>

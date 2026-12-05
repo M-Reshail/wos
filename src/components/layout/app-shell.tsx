@@ -58,6 +58,25 @@ interface NavSection {
   items: NavItem[];
 }
 
+function buildMobileBottomTabs(role: AppUser["role"]): NavItem[] {
+  if (role === "player") {
+    return [
+      { href: "/player", label: "Profile", icon: UserCircle, matchExact: true },
+      { href: "/player/heroes", label: "Heroes", icon: Sparkles },
+      { href: "/player/troops", label: "Troops", icon: Swords },
+      { href: "/player/history", label: "History", icon: History },
+      { href: "/settings", label: "Settings", icon: Settings },
+    ];
+  }
+
+  return [
+    { href: "/dashboard", label: "Overview", icon: LayoutDashboard, matchExact: true },
+    { href: "/dashboard/members", label: "Members", icon: Users },
+    { href: "/dashboard/history", label: "History", icon: History },
+    { href: "/dashboard/statistics", label: "Stats", icon: BarChart3 },
+  ];
+}
+
 function buildNavSections(role: AppUser["role"]): NavSection[] {
   if (role === "player") {
     return [
@@ -178,6 +197,8 @@ export function AppShell({
   const [switchOpen, setSwitchOpen] = useState(false);
   const [switchSessionKey, setSwitchSessionKey] = useState(0);
   const sections = buildNavSections(user.role);
+  const mobileBottomTabs = buildMobileBottomTabs(user.role);
+  const showMobileMoreTab = user.role !== "player";
 
   const recentAccounts = useSyncExternalStore(
     subscribeRecentAccounts,
@@ -239,15 +260,15 @@ export function AppShell({
 
       {/* Main Content Area */}
       <div className="flex flex-1 flex-col lg:pl-64 min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-border/80 bg-background/85 px-4 backdrop-blur-md sm:px-6">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 flex h-14 sm:h-16 items-center justify-between gap-2 sm:gap-4 border-b border-border/80 bg-background/90 px-3.5 backdrop-blur-md sm:px-6">
+          <div className="flex items-center gap-2.5 min-w-0">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
                 <Button
                   type="button"
                   variant="outline"
                   size="icon"
-                  className="lg:hidden border-border"
+                  className="lg:hidden border-border shrink-0"
                   aria-label="Open navigation menu"
                 >
                   <Menu className="size-5" />
@@ -255,17 +276,17 @@ export function AppShell({
               </SheetTrigger>
               <SheetContent
                 side="left"
-                className="w-72 bg-sidebar border-sidebar-border p-0 flex flex-col"
+                className="w-[min(82vw,18rem)] bg-sidebar border-sidebar-border p-0 flex flex-col"
               >
-                <SheetHeader className="h-16 flex-row items-center gap-3 px-5 border-b border-sidebar-border text-left">
-                  <div className="flex size-8 items-center justify-center rounded-lg border border-primary/35 bg-primary/15 text-primary">
+                <SheetHeader className="h-14 sm:h-16 flex-row items-center gap-3 px-4 border-b border-sidebar-border text-left">
+                  <div className="flex size-8 items-center justify-center rounded-lg border border-primary/35 bg-primary/15 text-primary shrink-0">
                     <Snowflake className="size-4" aria-hidden="true" />
                   </div>
-                  <div>
-                    <SheetTitle className="text-sm font-bold">
+                  <div className="min-w-0">
+                    <SheetTitle className="text-sm font-bold truncate">
                       [{allianceSettings.alliance_tag}] {allianceSettings.alliance_name}
                     </SheetTitle>
-                    <p className="text-[11px] font-mono text-muted-foreground">
+                    <p className="text-[11px] font-mono text-muted-foreground truncate">
                       {allianceSettings.server_state}
                     </p>
                   </div>
@@ -277,29 +298,46 @@ export function AppShell({
                     onNavigate={() => setMobileOpen(false)}
                   />
                 </div>
+                <div className="border-t border-sidebar-border p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <RoleBadge role={user.role} />
+                    <span className="text-xs font-mono text-muted-foreground">
+                      ID: {user.in_game_id}
+                    </span>
+                  </div>
+                </div>
               </SheetContent>
             </Sheet>
 
-            <div className="hidden sm:flex items-center gap-2 text-xs text-muted-foreground">
+            <div className="flex items-center gap-1.5 lg:hidden min-w-0">
+              <span className="truncate text-sm font-bold text-foreground">
+                [{allianceSettings.alliance_tag}]
+              </span>
+              <span className="truncate text-xs font-mono text-muted-foreground">
+                {allianceSettings.server_state}
+              </span>
+            </div>
+
+            <div className="hidden lg:flex items-center gap-2 text-xs text-muted-foreground">
               <span className="font-semibold text-foreground/90">Whiteout Survival</span>
               <span>/</span>
               <span>Alliance Management</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <div className="hidden md:block">
               <RoleBadge role={user.role} />
             </div>
 
-            <ThemeToggle className="size-9 border-border bg-card/80" />
+            <ThemeToggle className="border-border bg-card/80" />
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   type="button"
                   variant="ghost"
-                  className="flex items-center gap-2.5 px-2 hover:bg-accent"
+                  className="flex items-center gap-2 px-1.5 sm:px-2 hover:bg-accent"
                 >
                   <Avatar className="size-8 border border-primary/30">
                     {avatarUrl ? (
@@ -314,8 +352,8 @@ export function AppShell({
                   </span>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 bg-popover border-border">
-                <DropdownMenuLabel className="font-normal">
+              <DropdownMenuContent align="end" className="w-60 bg-popover border-border">
+                <DropdownMenuLabel className="font-normal py-2">
                   <div className="flex flex-col space-y-1">
                     <p className="text-sm font-medium leading-none">
                       {user.full_name || "Alliance Member"}
@@ -326,7 +364,7 @@ export function AppShell({
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
+                <DropdownMenuItem asChild className="py-2.5 sm:py-1.5">
                   <Link href="/settings" className="cursor-pointer">
                     <Settings className="mr-2 size-4" />
                     Account Settings
@@ -334,7 +372,7 @@ export function AppShell({
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onSelect={openSwitchDialog}
-                  className="cursor-pointer"
+                  className="cursor-pointer py-2.5 sm:py-1.5"
                 >
                   <ArrowLeftRight className="mr-2 size-4 text-primary" />
                   Switch Account
@@ -343,7 +381,7 @@ export function AppShell({
                 <form action={logoutAction}>
                   <button
                     type="submit"
-                    className="flex w-full items-center rounded-sm px-2 py-1.5 text-sm text-destructive hover:bg-destructive/10 cursor-pointer"
+                    className="flex w-full items-center rounded-sm px-2 py-2.5 sm:py-1.5 text-sm text-destructive hover:bg-destructive/10 cursor-pointer"
                   >
                     <LogOut className="mr-2 size-4" />
                     Sign Out
@@ -354,10 +392,60 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-3.5 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-8 max-w-7xl w-full mx-auto">
           {children}
         </main>
       </div>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile Quick Navigation"
+        className="lg:hidden fixed inset-x-0 bottom-0 z-30 border-t border-border/85 bg-card/95 backdrop-blur-md pb-[max(0.25rem,env(safe-area-inset-bottom))]"
+      >
+        <div
+          className={`grid ${showMobileMoreTab ? "grid-cols-5" : "grid-cols-5"} max-w-lg mx-auto`}
+        >
+          {mobileBottomTabs.map((item) => {
+            const isActive = item.matchExact
+              ? pathname === item.href
+              : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`flex flex-col items-center justify-center gap-0.5 min-h-[54px] px-1 py-1.5 text-[11px] font-medium transition-colors ${
+                  isActive
+                    ? "text-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <div
+                  className={`flex items-center justify-center rounded-full px-3 py-0.5 transition-colors ${
+                    isActive ? "bg-primary/15" : ""
+                  }`}
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                </div>
+                <span className="truncate max-w-full">{item.label}</span>
+              </Link>
+            );
+          })}
+
+          {showMobileMoreTab ? (
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="flex flex-col items-center justify-center gap-0.5 min-h-[54px] px-1 py-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <div className="flex items-center justify-center rounded-full px-3 py-0.5">
+                <Menu className="size-4" aria-hidden="true" />
+              </div>
+              <span>More</span>
+            </button>
+          ) : null}
+        </div>
+      </nav>
 
       <SwitchAccountDialog
         key={switchSessionKey}

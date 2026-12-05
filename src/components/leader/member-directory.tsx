@@ -207,7 +207,7 @@ export function MemberDirectory({
             {isAdmin ? (
               <Dialog open={createOpen} onOpenChange={setCreateOpen}>
                 <DialogTrigger asChild>
-                  <Button className="gap-1.5 font-semibold">
+                  <Button className="gap-1.5 font-semibold w-full sm:w-auto">
                     <Plus className="size-4" />
                     Add Member Record
                   </Button>
@@ -353,12 +353,12 @@ export function MemberDirectory({
             ) : null}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
             <Select
               value={filters.furnace}
               onValueChange={(v) => pushParams({ furnace: v, page: 1 })}
             >
-              <SelectTrigger className="w-[175px]">
+              <SelectTrigger className="w-full sm:w-[175px]">
                 <SelectValue placeholder="Furnace Level" />
               </SelectTrigger>
               <SelectContent>
@@ -379,7 +379,7 @@ export function MemberDirectory({
               value={filters.troopTier}
               onValueChange={(v) => pushParams({ troopTier: v, page: 1 })}
             >
-              <SelectTrigger className="w-[155px]">
+              <SelectTrigger className="w-full sm:w-[155px]">
                 <SelectValue placeholder="Troop Tier" />
               </SelectTrigger>
               <SelectContent>
@@ -401,7 +401,7 @@ export function MemberDirectory({
                 })
               }
             >
-              <SelectTrigger className="w-[165px]">
+              <SelectTrigger className="w-full sm:w-[165px]">
                 <SelectValue placeholder="Helios Status" />
               </SelectTrigger>
               <SelectContent>
@@ -411,12 +411,34 @@ export function MemberDirectory({
               </SelectContent>
             </Select>
 
+            <Select
+              value={`${filters.sortBy}:${filters.sortDir}`}
+              onValueChange={(val) => {
+                const [sortBy, sortDir] = val.split(":") as [
+                  DirectoryQueryInput["sortBy"],
+                  DirectoryQueryInput["sortDir"],
+                ];
+                pushParams({ sortBy, sortDir, page: 1 });
+              }}
+            >
+              <SelectTrigger className="w-full md:hidden">
+                <SelectValue placeholder="Sort By" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="updated_at:desc">Recently Updated</SelectItem>
+                <SelectItem value="furnace:desc">Furnace (High → Low)</SelectItem>
+                <SelectItem value="furnace:asc">Furnace (Low → High)</SelectItem>
+                <SelectItem value="player_name:asc">Name (A → Z)</SelectItem>
+                <SelectItem value="player_name:desc">Name (Z → A)</SelectItem>
+              </SelectContent>
+            </Select>
+
             {hasActiveFilters ? (
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="text-xs gap-1 text-muted-foreground"
+                className="text-xs gap-1 text-muted-foreground col-span-2 sm:col-span-1 justify-start sm:justify-center"
                 onClick={() => {
                   setSearchInput("");
                   router.push(pathname);
@@ -427,14 +449,14 @@ export function MemberDirectory({
               </Button>
             ) : null}
 
-            <span className="ml-auto text-xs font-mono text-muted-foreground">
+            <span className="col-span-2 sm:col-span-1 sm:ml-auto text-xs font-mono text-muted-foreground">
               {result.totalCount} member{result.totalCount === 1 ? "" : "s"}
             </span>
           </div>
         </CardContent>
       </Card>
 
-      {/* Member Directory Table */}
+      {/* Member Directory Cards (Mobile) & Table (Desktop) */}
       {result.members.length === 0 ? (
         <EmptyState
           icon={Users}
@@ -442,103 +464,149 @@ export function MemberDirectory({
           description="Try clearing search keywords or adjusting Furnace, Troop Tier, or Helios filters."
         />
       ) : (
-        <Card className="border-border/80 bg-card/95">
-          <CardContent className="p-0">
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow className="border-border/70">
-                    <TableHead>
-                      <button
-                        type="button"
-                        onClick={() => toggleSort("player_name")}
-                        className="inline-flex items-center gap-1.5 font-medium hover:text-primary"
+        <>
+          <div className="md:hidden space-y-3">
+            {result.members.map((member) => (
+              <Card key={member.id} className="border-border/80 bg-card/95">
+                <CardContent className="p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <Link
+                        href={`/dashboard/members/${member.id}`}
+                        className="font-semibold text-base text-foreground hover:text-primary transition-colors block truncate"
                       >
-                        Player Name
-                        {renderSortIcon("player_name")}
-                      </button>
-                    </TableHead>
-                    <TableHead>In-game ID</TableHead>
-                    <TableHead>
-                      <button
-                        type="button"
-                        onClick={() => toggleSort("furnace")}
-                        className="inline-flex items-center gap-1.5 font-medium hover:text-primary"
-                      >
-                        Furnace
-                        {renderSortIcon("furnace")}
-                      </button>
-                    </TableHead>
-                    <TableHead>Infantry</TableHead>
-                    <TableHead>Lancer</TableHead>
-                    <TableHead>Marksman</TableHead>
-                    <TableHead>Helios</TableHead>
-                    <TableHead>
-                      <button
-                        type="button"
-                        onClick={() => toggleSort("updated_at")}
-                        className="inline-flex items-center gap-1.5 font-medium hover:text-primary"
-                      >
-                        Last Updated
-                        {renderSortIcon("updated_at")}
-                      </button>
-                    </TableHead>
-                    <TableHead className="text-right">Profile</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {result.members.map((member) => (
-                    <TableRow
-                      key={member.id}
-                      className="border-border/60 hover:bg-muted/30 transition-colors"
-                    >
-                      <TableCell>
-                        <Link
-                          href={`/dashboard/members/${member.id}`}
-                          className="font-semibold text-foreground hover:text-primary transition-colors"
+                        {member.player_name}
+                      </Link>
+                      <p className="font-mono text-xs text-muted-foreground">
+                        ID: {member.in_game_id} • {member.hero_count} heroes
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap justify-end gap-1.5 shrink-0">
+                      <FurnaceBadge level={member.furnace_level} />
+                      <HeliosBadge status={member.helios_status} />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <TroopTierBadge tier={member.infantry_tier} labelPrefix="INF" />
+                    <TroopTierBadge tier={member.lancer_tier} labelPrefix="LAN" />
+                    <TroopTierBadge tier={member.marksman_tier} labelPrefix="MRK" />
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-1 border-t border-border/60">
+                    <span className="font-mono text-xs text-muted-foreground">
+                      Updated {formatDate(member.updated_at)}
+                    </span>
+                    <Button size="sm" variant="outline" asChild className="gap-1.5">
+                      <Link href={`/dashboard/members/${member.id}`}>
+                        <Eye className="size-3.5 text-primary" />
+                        Inspect
+                      </Link>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <Card className="hidden md:block border-border/80 bg-card/95">
+            <CardContent className="p-0">
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="border-border/70">
+                      <TableHead>
+                        <button
+                          type="button"
+                          onClick={() => toggleSort("player_name")}
+                          className="inline-flex items-center gap-1.5 font-medium hover:text-primary"
                         >
-                          {member.player_name}
-                        </Link>
-                        <p className="text-[11px] text-muted-foreground">
-                          {member.hero_count} heroes
-                        </p>
-                      </TableCell>
-                      <TableCell className="font-mono text-xs text-muted-foreground">
-                        {member.in_game_id}
-                      </TableCell>
-                      <TableCell>
-                        <FurnaceBadge level={member.furnace_level} />
-                      </TableCell>
-                      <TableCell>
-                        <TroopTierBadge tier={member.infantry_tier} />
-                      </TableCell>
-                      <TableCell>
-                        <TroopTierBadge tier={member.lancer_tier} />
-                      </TableCell>
-                      <TableCell>
-                        <TroopTierBadge tier={member.marksman_tier} />
-                      </TableCell>
-                      <TableCell>
-                        <HeliosBadge status={member.helios_status} />
-                      </TableCell>
-                      <TableCell className="font-mono text-xs text-muted-foreground whitespace-nowrap">
-                        {formatDate(member.updated_at)}
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <Button size="sm" variant="outline" asChild className="h-8 gap-1.5">
-                          <Link href={`/dashboard/members/${member.id}`}>
-                            <Eye className="size-3.5 text-primary" />
-                            View
-                          </Link>
-                        </Button>
-                      </TableCell>
+                          Player Name
+                          {renderSortIcon("player_name")}
+                        </button>
+                      </TableHead>
+                      <TableHead>In-game ID</TableHead>
+                      <TableHead>
+                        <button
+                          type="button"
+                          onClick={() => toggleSort("furnace")}
+                          className="inline-flex items-center gap-1.5 font-medium hover:text-primary"
+                        >
+                          Furnace
+                          {renderSortIcon("furnace")}
+                        </button>
+                      </TableHead>
+                      <TableHead>Infantry</TableHead>
+                      <TableHead>Lancer</TableHead>
+                      <TableHead>Marksman</TableHead>
+                      <TableHead>Helios</TableHead>
+                      <TableHead>
+                        <button
+                          type="button"
+                          onClick={() => toggleSort("updated_at")}
+                          className="inline-flex items-center gap-1.5 font-medium hover:text-primary"
+                        >
+                          Last Updated
+                          {renderSortIcon("updated_at")}
+                        </button>
+                      </TableHead>
+                      <TableHead className="text-right">Profile</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          </CardContent>
-        </Card>
+                  </TableHeader>
+                  <TableBody>
+                    {result.members.map((member) => (
+                      <TableRow
+                        key={member.id}
+                        className="border-border/60 hover:bg-muted/30 transition-colors"
+                      >
+                        <TableCell>
+                          <Link
+                            href={`/dashboard/members/${member.id}`}
+                            className="font-semibold text-foreground hover:text-primary transition-colors"
+                          >
+                            {member.player_name}
+                          </Link>
+                          <p className="text-[11px] text-muted-foreground">
+                            {member.hero_count} heroes
+                          </p>
+                        </TableCell>
+                        <TableCell className="font-mono text-xs text-muted-foreground">
+                          {member.in_game_id}
+                        </TableCell>
+                        <TableCell>
+                          <FurnaceBadge level={member.furnace_level} />
+                        </TableCell>
+                        <TableCell>
+                          <TroopTierBadge tier={member.infantry_tier} />
+                        </TableCell>
+                        <TableCell>
+                          <TroopTierBadge tier={member.lancer_tier} />
+                        </TableCell>
+                        <TableCell>
+                          <TroopTierBadge tier={member.marksman_tier} />
+                        </TableCell>
+                        <TableCell>
+                          <HeliosBadge status={member.helios_status} />
+                        </TableCell>
+                        <TableCell className="font-mono text-xs text-muted-foreground whitespace-nowrap">
+                          {formatDate(member.updated_at)}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <Button size="sm" variant="outline" asChild className="h-8 gap-1.5">
+                            <Link href={`/dashboard/members/${member.id}`}>
+                              <Eye className="size-3.5 text-primary" />
+                              View
+                            </Link>
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </CardContent>
+          </Card>
+        </>
       )}
 
       {/* Pagination */}

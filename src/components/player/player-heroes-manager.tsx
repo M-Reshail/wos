@@ -237,7 +237,7 @@ export function PlayerHeroesManager({
 
       {/* Filter & Layout Controls */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5">
           <div className="relative w-full sm:w-64">
             <Search
               className="size-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2"
@@ -254,7 +254,7 @@ export function PlayerHeroesManager({
             value={classFilter}
             onValueChange={(v) => setClassFilter(v as "All" | TroopCategory)}
           >
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="w-full sm:w-[150px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -266,7 +266,7 @@ export function PlayerHeroesManager({
           </Select>
         </div>
 
-        <div className="flex items-center gap-1.5 self-end sm:self-auto">
+        <div className="hidden md:flex items-center gap-1.5">
           <Button
             type="button"
             variant={viewMode === "table" ? "default" : "outline"}
@@ -300,164 +300,172 @@ export function PlayerHeroesManager({
               : "Try clearing your hero search or class filter."
           }
         />
-      ) : viewMode === "table" ? (
-        <Card className="border-border/80 bg-card/90">
-          <CardContent className="p-0">
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow className="border-border/70">
-                    <TableHead>Hero Name</TableHead>
-                    <TableHead>Class</TableHead>
-                    <TableHead>Gen</TableHead>
-                    <TableHead>Star Level</TableHead>
-                    <TableHead>Last Updated</TableHead>
+      ) : (
+        <>
+          <div className={viewMode === "table" ? "md:hidden grid gap-3 sm:grid-cols-2" : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"}>
+            {filteredHeroes.map((hero) => {
+              const isBusy = busyHeroId === hero.hero_id;
+              return (
+                <Card key={hero.id} className="border-border/80 bg-card/90">
+                  <CardHeader className="pb-3 flex flex-row items-start justify-between gap-2">
+                    <div>
+                      <CardTitle className="text-base">{hero.hero_name}</CardTitle>
+                      <p className="text-xs font-mono text-muted-foreground mt-0.5">
+                        Gen {hero.generation} • {hero.rarity}
+                      </p>
+                    </div>
+                    <HeroClassBadge heroClass={hero.hero_class} />
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-muted-foreground">Star Level</span>
+                      <HeroStarBadge starLevel={hero.star_level} />
+                    </div>
+
                     {!readOnly ? (
-                      <TableHead className="text-right">Actions</TableHead>
-                    ) : null}
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {filteredHeroes.map((hero) => {
-                    const isBusy = busyHeroId === hero.hero_id;
-                    return (
-                      <TableRow key={hero.id} className="border-border/60">
-                        <TableCell className="font-semibold">
-                          <div className="flex items-center gap-2">
-                            <span>{hero.hero_name}</span>
-                            <Badge variant="outline" className="text-[10px]">
-                              {hero.rarity}
-                            </Badge>
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <HeroClassBadge heroClass={hero.hero_class} />
-                        </TableCell>
-                        <TableCell className="font-mono text-xs text-muted-foreground">
-                          Gen {hero.generation}
-                        </TableCell>
-                        <TableCell>
-                          {readOnly ? (
-                            <HeroStarBadge starLevel={hero.star_level} />
+                      <div className="flex items-center gap-2 pt-1">
+                        <Select
+                          value={hero.star_level}
+                          disabled={isBusy}
+                          onValueChange={(val) =>
+                            handleUpdateStar(hero.hero_id, val as HeroStarLevel)
+                          }
+                        >
+                          <SelectTrigger className="flex-1 text-xs font-mono">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {HERO_STAR_LEVELS.map((star) => (
+                              <SelectItem key={star} value={star}>
+                                {star}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon"
+                          disabled={isBusy}
+                          onClick={() =>
+                            handleRemoveHero(hero.hero_id, hero.hero_name)
+                          }
+                          aria-label={`Remove ${hero.hero_name}`}
+                          className="text-muted-foreground hover:text-destructive shrink-0"
+                        >
+                          {isBusy ? (
+                            <Loader2 className="size-4 animate-spin" />
                           ) : (
-                            <Select
-                              value={hero.star_level}
-                              disabled={isBusy}
-                              onValueChange={(val) =>
-                                handleUpdateStar(hero.hero_id, val as HeroStarLevel)
-                              }
-                            >
-                              <SelectTrigger className="w-[130px] h-8 font-mono text-xs">
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {HERO_STAR_LEVELS.map((star) => (
-                                  <SelectItem key={star} value={star}>
-                                    {star}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
+                            <Trash2 className="size-4" />
                           )}
-                        </TableCell>
-                        <TableCell className="font-mono text-xs text-muted-foreground">
-                          {formatShortDate(hero.updated_at)}
-                        </TableCell>
+                        </Button>
+                      </div>
+                    ) : null}
+
+                    <p className="text-[11px] font-mono text-muted-foreground">
+                      Updated {formatShortDate(hero.updated_at)}
+                    </p>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          {viewMode === "table" ? (
+            <Card className="hidden md:block border-border/80 bg-card/90">
+              <CardContent className="p-0">
+                <div className="overflow-x-auto">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="border-border/70">
+                        <TableHead>Hero Name</TableHead>
+                        <TableHead>Class</TableHead>
+                        <TableHead>Gen</TableHead>
+                        <TableHead>Star Level</TableHead>
+                        <TableHead>Last Updated</TableHead>
                         {!readOnly ? (
-                          <TableCell className="text-right">
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon"
-                              disabled={isBusy}
-                              onClick={() =>
-                                handleRemoveHero(hero.hero_id, hero.hero_name)
-                              }
-                              aria-label={`Remove ${hero.hero_name}`}
-                              className="text-muted-foreground hover:text-destructive"
-                            >
-                              {isBusy ? (
-                                <Loader2 className="size-4 animate-spin" />
-                              ) : (
-                                <Trash2 className="size-4" />
-                              )}
-                            </Button>
-                          </TableCell>
+                          <TableHead className="text-right">Actions</TableHead>
                         ) : null}
                       </TableRow>
-                    );
-                  })}
-                </TableBody>
-              </Table>
-            </div>
-          </CardContent>
-        </Card>
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredHeroes.map((hero) => {
-            const isBusy = busyHeroId === hero.hero_id;
-            return (
-              <Card key={hero.id} className="border-border/80 bg-card/90">
-                <CardHeader className="pb-3 flex flex-row items-start justify-between gap-2">
-                  <div>
-                    <CardTitle className="text-base">{hero.hero_name}</CardTitle>
-                    <p className="text-xs font-mono text-muted-foreground mt-0.5">
-                      Gen {hero.generation} • {hero.rarity}
-                    </p>
-                  </div>
-                  <HeroClassBadge heroClass={hero.hero_class} />
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs text-muted-foreground">Star Level</span>
-                    <HeroStarBadge starLevel={hero.star_level} />
-                  </div>
-
-                  {!readOnly ? (
-                    <div className="flex items-center gap-2 pt-1">
-                      <Select
-                        value={hero.star_level}
-                        disabled={isBusy}
-                        onValueChange={(val) =>
-                          handleUpdateStar(hero.hero_id, val as HeroStarLevel)
-                        }
-                      >
-                        <SelectTrigger className="flex-1 h-8 text-xs font-mono">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {HERO_STAR_LEVELS.map((star) => (
-                            <SelectItem key={star} value={star}>
-                              {star}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="icon"
-                        disabled={isBusy}
-                        onClick={() =>
-                          handleRemoveHero(hero.hero_id, hero.hero_name)
-                        }
-                        aria-label={`Remove ${hero.hero_name}`}
-                        className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                      >
-                        <Trash2 className="size-3.5" />
-                      </Button>
-                    </div>
-                  ) : null}
-
-                  <p className="text-[11px] font-mono text-muted-foreground">
-                    Updated {formatShortDate(hero.updated_at)}
-                  </p>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
+                    </TableHeader>
+                    <TableBody>
+                      {filteredHeroes.map((hero) => {
+                        const isBusy = busyHeroId === hero.hero_id;
+                        return (
+                          <TableRow key={hero.id} className="border-border/60">
+                            <TableCell className="font-semibold">
+                              <div className="flex items-center gap-2">
+                                <span>{hero.hero_name}</span>
+                                <Badge variant="outline" className="text-[10px]">
+                                  {hero.rarity}
+                                </Badge>
+                              </div>
+                            </TableCell>
+                            <TableCell>
+                              <HeroClassBadge heroClass={hero.hero_class} />
+                            </TableCell>
+                            <TableCell className="font-mono text-xs text-muted-foreground">
+                              Gen {hero.generation}
+                            </TableCell>
+                            <TableCell>
+                              {readOnly ? (
+                                <HeroStarBadge starLevel={hero.star_level} />
+                              ) : (
+                                <Select
+                                  value={hero.star_level}
+                                  disabled={isBusy}
+                                  onValueChange={(val) =>
+                                    handleUpdateStar(hero.hero_id, val as HeroStarLevel)
+                                  }
+                                >
+                                  <SelectTrigger className="w-[130px] h-8 font-mono text-xs">
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    {HERO_STAR_LEVELS.map((star) => (
+                                      <SelectItem key={star} value={star}>
+                                        {star}
+                                      </SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
+                              )}
+                            </TableCell>
+                            <TableCell className="font-mono text-xs text-muted-foreground">
+                              {formatShortDate(hero.updated_at)}
+                            </TableCell>
+                            {!readOnly ? (
+                              <TableCell className="text-right">
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="icon"
+                                  disabled={isBusy}
+                                  onClick={() =>
+                                    handleRemoveHero(hero.hero_id, hero.hero_name)
+                                  }
+                                  aria-label={`Remove ${hero.hero_name}`}
+                                  className="text-muted-foreground hover:text-destructive"
+                                >
+                                  {isBusy ? (
+                                    <Loader2 className="size-4 animate-spin" />
+                                  ) : (
+                                    <Trash2 className="size-4" />
+                                  )}
+                                </Button>
+                              </TableCell>
+                            ) : null}
+                          </TableRow>
+                        );
+                      })}
+                    </TableBody>
+                  </Table>
+                </div>
+              </CardContent>
+            </Card>
+          ) : null}
+        </>
       )}
     </div>
   );

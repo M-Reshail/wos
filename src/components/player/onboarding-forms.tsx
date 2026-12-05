@@ -323,7 +323,7 @@ export function OnboardingForms({
                 />
               </div>
 
-              <Button type="submit" disabled={claiming} className="font-semibold">
+              <Button type="submit" disabled={claiming} className="w-full sm:w-auto font-semibold">
                 {claiming ? (
                   <>
                     <Loader2 className="mr-2 size-4 animate-spin" />

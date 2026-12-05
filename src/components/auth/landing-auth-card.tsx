@@ -183,7 +183,7 @@ export function LandingAuthCard({
 
               <Button
                 type="submit"
-                className="w-full font-semibold"
+                className="w-full h-11 sm:h-10 font-semibold"
                 disabled={loggingIn}
               >
                 {loggingIn ? (
@@ -268,7 +268,7 @@ export function LandingAuthCard({
 
               <Button
                 type="submit"
-                className="w-full font-semibold"
+                className="w-full h-11 sm:h-10 font-semibold"
                 disabled={registering}
               >
                 {registering ? (

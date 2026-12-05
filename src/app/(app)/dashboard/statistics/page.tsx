@@ -128,7 +128,7 @@ export default async function AllianceStatisticsPage() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-border/70 overflow-hidden">
+            <div className="rounded-lg border border-border/70 overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow className="border-border/70">
@@ -180,63 +180,107 @@ export default async function AllianceStatisticsPage() {
               description="Rankings populate automatically as alliance members create profiles."
             />
           ) : (
-            <div className="rounded-md border border-border/70 overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow className="border-border/70">
-                    <TableHead className="w-16">Rank</TableHead>
-                    <TableHead>Commander</TableHead>
-                    <TableHead>Furnace</TableHead>
-                    <TableHead>Helios</TableHead>
-                    <TableHead>Infantry / Lancer / Marksman</TableHead>
-                    <TableHead className="text-right">Heroes (5★)</TableHead>
-                    <TableHead className="text-right">Hero Score</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {rankings.map((member, index) => (
-                    <TableRow key={member.id} className="border-border/60">
-                      <TableCell className="font-mono font-bold text-primary">
-                        #{index + 1}
-                      </TableCell>
-                      <TableCell>
-                        <Link
-                          href={`/dashboard/members/${member.id}`}
-                          className="font-semibold hover:text-primary transition-colors block"
-                        >
-                          {member.player_name}
-                        </Link>
-                        <span className="font-mono text-[11px] text-muted-foreground">
-                          #{member.in_game_id}
+            <>
+              <div className="md:hidden space-y-3">
+                {rankings.map((member, index) => (
+                  <Link
+                    key={member.id}
+                    href={`/dashboard/members/${member.id}`}
+                    className="block rounded-lg border border-border/75 bg-card/85 p-3.5 space-y-2.5 hover:border-primary/40 transition-colors"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-baseline gap-2 min-w-0">
+                        <span className="font-mono text-sm font-bold text-primary shrink-0">
+                          #{index + 1}
                         </span>
-                      </TableCell>
-                      <TableCell>
-                        <FurnaceBadge level={member.furnace_level} />
-                      </TableCell>
-                      <TableCell>
-                        <HeliosBadge status={member.helios_status} />
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex flex-wrap gap-1.5">
-                          <TroopTierBadge tier={member.infantry_tier} />
-                          <TroopTierBadge tier={member.lancer_tier} />
-                          <TroopTierBadge tier={member.marksman_tier} />
+                        <div className="min-w-0">
+                          <p className="font-semibold text-sm text-foreground truncate">
+                            {member.player_name}
+                          </p>
+                          <p className="font-mono text-[11px] text-muted-foreground">
+                            #{member.in_game_id}
+                          </p>
                         </div>
-                      </TableCell>
-                      <TableCell className="text-right font-mono text-xs">
-                        {member.hero_count}{" "}
-                        <span className="text-amber-700 dark:text-amber-300 font-semibold">
-                          ({member.max_star_heroes}★5)
+                      </div>
+                      <div className="text-right shrink-0">
+                        <span className="font-mono text-sm font-bold text-primary block">
+                          Score {member.hero_power_score}
                         </span>
-                      </TableCell>
-                      <TableCell className="text-right font-mono font-semibold text-primary">
-                        {member.hero_power_score}
-                      </TableCell>
+                        <span className="font-mono text-[11px] text-muted-foreground">
+                          {member.hero_count} heroes ({member.max_star_heroes}★5)
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <FurnaceBadge level={member.furnace_level} />
+                      <HeliosBadge status={member.helios_status} />
+                      <TroopTierBadge tier={member.infantry_tier} labelPrefix="INF" />
+                      <TroopTierBadge tier={member.lancer_tier} labelPrefix="LAN" />
+                      <TroopTierBadge tier={member.marksman_tier} labelPrefix="MRK" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="hidden md:block rounded-md border border-border/70 overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="border-border/70">
+                      <TableHead className="w-16">Rank</TableHead>
+                      <TableHead>Commander</TableHead>
+                      <TableHead>Furnace</TableHead>
+                      <TableHead>Helios</TableHead>
+                      <TableHead>Infantry / Lancer / Marksman</TableHead>
+                      <TableHead className="text-right">Heroes (5★)</TableHead>
+                      <TableHead className="text-right">Hero Score</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
+                  </TableHeader>
+                  <TableBody>
+                    {rankings.map((member, index) => (
+                      <TableRow key={member.id} className="border-border/60">
+                        <TableCell className="font-mono font-bold text-primary">
+                          #{index + 1}
+                        </TableCell>
+                        <TableCell>
+                          <Link
+                            href={`/dashboard/members/${member.id}`}
+                            className="font-semibold hover:text-primary transition-colors block"
+                          >
+                            {member.player_name}
+                          </Link>
+                          <span className="font-mono text-[11px] text-muted-foreground">
+                            #{member.in_game_id}
+                          </span>
+                        </TableCell>
+                        <TableCell>
+                          <FurnaceBadge level={member.furnace_level} />
+                        </TableCell>
+                        <TableCell>
+                          <HeliosBadge status={member.helios_status} />
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex flex-wrap gap-1.5">
+                            <TroopTierBadge tier={member.infantry_tier} />
+                            <TroopTierBadge tier={member.lancer_tier} />
+                            <TroopTierBadge tier={member.marksman_tier} />
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-right font-mono text-xs">
+                          {member.hero_count}{" "}
+                          <span className="text-amber-700 dark:text-amber-300 font-semibold">
+                            ({member.max_star_heroes}★5)
+                          </span>
+                        </TableCell>
+                        <TableCell className="text-right font-mono font-semibold text-primary">
+                          {member.hero_power_score}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </>
           )}
         </CardContent>
       </Card>

@@ -311,7 +311,7 @@ export function AdminMemberEditor({
               </div>
             </div>
 
-            <Button type="submit" disabled={saving} className="gap-2 font-semibold">
+            <Button type="submit" disabled={saving} className="w-full sm:w-auto gap-2 font-semibold">
               {saving ? (
                 <Loader2 className="size-4 animate-spin" />
               ) : (
@@ -351,7 +351,7 @@ export function AdminMemberEditor({
                 variant="outline"
                 disabled={linking}
                 onClick={handleUnlinkUser}
-                className="gap-1.5"
+                className="w-full sm:w-auto gap-1.5"
               >
                 <Unlink className="size-4" />
                 Unlink Account
@@ -379,7 +379,7 @@ export function AdminMemberEditor({
                   type="button"
                   onClick={handleLinkUser}
                   disabled={linking || !selectedUserId}
-                  className="gap-1.5"
+                  className="w-full sm:w-auto gap-1.5"
                 >
                   <Link2 className="size-4" />
                   Link User
@@ -392,7 +392,7 @@ export function AdminMemberEditor({
                   variant="outline"
                   onClick={handleGenerateClaimCode}
                   disabled={generatingCode}
-                  className="gap-1.5 border-primary/30"
+                  className="w-full sm:w-auto gap-1.5 border-primary/30"
                 >
                   {generatingCode ? (
                     <Loader2 className="size-4 animate-spin" />
@@ -446,7 +446,7 @@ export function AdminMemberEditor({
         <CardContent>
           <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
             <DialogTrigger asChild>
-              <Button variant="destructive" className="gap-2">
+              <Button variant="destructive" className="w-full sm:w-auto gap-2">
                 <Trash2 className="size-4" />
                 Delete Member Record
               </Button>

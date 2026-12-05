@@ -148,7 +148,7 @@ export function PlayerTroopsForm({
         })}
       </div>
 
-      <Button type="submit" disabled={saving} className="font-semibold gap-2">
+      <Button type="submit" disabled={saving} className="w-full sm:w-auto font-semibold gap-2">
         {saving ? (
           <>
             <Loader2 className="size-4 animate-spin" />

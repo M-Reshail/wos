@@ -108,7 +108,7 @@ export function PlayerComparison({
               onValueChange={setPickerId}
               disabled={selectedMembers.length >= 4 || availableOptions.length === 0}
             >
-              <SelectTrigger className="flex-1">
+              <SelectTrigger className="w-full sm:flex-1">
                 <SelectValue placeholder="Choose alliance member to add..." />
               </SelectTrigger>
               <SelectContent>
@@ -123,7 +123,7 @@ export function PlayerComparison({
               type="button"
               onClick={handleAdd}
               disabled={!pickerId || selectedMembers.length >= 4}
-              className="gap-1.5"
+              className="gap-1.5 w-full sm:w-auto"
             >
               <Plus className="size-4" />
               Add to Comparison
@@ -136,7 +136,7 @@ export function PlayerComparison({
                 <Badge
                   key={m.id}
                   variant="outline"
-                  className="border-primary/35 bg-primary/10 text-foreground py-1 px-2.5 gap-2"
+                  className="border-primary/35 bg-primary/10 text-foreground py-1.5 px-2.5 gap-2"
                 >
                   <span>
                     {m.player_name} ({m.furnace_level})
@@ -144,7 +144,7 @@ export function PlayerComparison({
                   <button
                     type="button"
                     onClick={() => handleRemove(m.id)}
-                    className="hover:text-destructive"
+                    className="rounded-full p-0.5 -mr-1 hover:text-destructive"
                     aria-label={`Remove ${m.player_name}`}
                   >
                     <X className="size-3.5" />
@@ -173,9 +173,11 @@ export function PlayerComparison({
                 <Table>
                   <TableHeader>
                     <TableRow className="border-border/70">
-                      <TableHead className="w-44">Metric</TableHead>
+                      <TableHead className="sticky left-0 z-10 bg-card min-w-[125px] sm:w-44 shadow-[1px_0_0_var(--border)]">
+                        Metric
+                      </TableHead>
                       {selectedMembers.map((m) => (
-                        <TableHead key={m.id}>
+                        <TableHead key={m.id} className="min-w-[130px]">
                           <Link
                             href={`/dashboard/members/${m.id}`}
                             className="font-bold text-primary hover:underline block"
@@ -191,7 +193,9 @@ export function PlayerComparison({
                   </TableHeader>
                   <TableBody>
                     <TableRow className="border-border/60">
-                      <TableCell className="font-medium">Furnace Level</TableCell>
+                      <TableCell className="sticky left-0 z-10 bg-card font-medium shadow-[1px_0_0_var(--border)]">
+                        Furnace Level
+                      </TableCell>
                       {selectedMembers.map((m) => (
                         <TableCell key={m.id}>
                           <FurnaceBadge level={m.furnace_level} />
@@ -199,7 +203,9 @@ export function PlayerComparison({
                       ))}
                     </TableRow>
                     <TableRow className="border-border/60">
-                      <TableCell className="font-medium">Helios Status</TableCell>
+                      <TableCell className="sticky left-0 z-10 bg-card font-medium shadow-[1px_0_0_var(--border)]">
+                        Helios Status
+                      </TableCell>
                       {selectedMembers.map((m) => (
                         <TableCell key={m.id}>
                           <HeliosBadge status={m.helios_status} />
@@ -207,7 +213,9 @@ export function PlayerComparison({
                       ))}
                     </TableRow>
                     <TableRow className="border-border/60">
-                      <TableCell className="font-medium">Infantry Tier</TableCell>
+                      <TableCell className="sticky left-0 z-10 bg-card font-medium shadow-[1px_0_0_var(--border)]">
+                        Infantry Tier
+                      </TableCell>
                       {selectedMembers.map((m) => (
                         <TableCell key={m.id}>
                           <TroopTierBadge tier={m.infantry_tier} />
@@ -215,7 +223,9 @@ export function PlayerComparison({
                       ))}
                     </TableRow>
                     <TableRow className="border-border/60">
-                      <TableCell className="font-medium">Lancer Tier</TableCell>
+                      <TableCell className="sticky left-0 z-10 bg-card font-medium shadow-[1px_0_0_var(--border)]">
+                        Lancer Tier
+                      </TableCell>
                       {selectedMembers.map((m) => (
                         <TableCell key={m.id}>
                           <TroopTierBadge tier={m.lancer_tier} />
@@ -223,7 +233,9 @@ export function PlayerComparison({
                       ))}
                     </TableRow>
                     <TableRow className="border-border/60">
-                      <TableCell className="font-medium">Marksman Tier</TableCell>
+                      <TableCell className="sticky left-0 z-10 bg-card font-medium shadow-[1px_0_0_var(--border)]">
+                        Marksman Tier
+                      </TableCell>
                       {selectedMembers.map((m) => (
                         <TableCell key={m.id}>
                           <TroopTierBadge tier={m.marksman_tier} />
@@ -231,7 +243,9 @@ export function PlayerComparison({
                       ))}
                     </TableRow>
                     <TableRow className="border-border/60">
-                      <TableCell className="font-medium">Heroes Recorded</TableCell>
+                      <TableCell className="sticky left-0 z-10 bg-card font-medium shadow-[1px_0_0_var(--border)]">
+                        Heroes Recorded
+                      </TableCell>
                       {selectedMembers.map((m) => (
                         <TableCell key={m.id} className="font-mono text-sm">
                           {m.hero_count} ({m.max_star_heroes} at 5★)
@@ -239,7 +253,9 @@ export function PlayerComparison({
                       ))}
                     </TableRow>
                     <TableRow className="border-border/60">
-                      <TableCell className="font-medium">History Updates</TableCell>
+                      <TableCell className="sticky left-0 z-10 bg-card font-medium shadow-[1px_0_0_var(--border)]">
+                        History Updates
+                      </TableCell>
                       {selectedMembers.map((m) => (
                         <TableCell key={m.id} className="font-mono text-sm">
                           {m.history.length} changes
@@ -266,16 +282,20 @@ export function PlayerComparison({
                   <Table>
                     <TableHeader>
                       <TableRow className="border-border/70">
-                        <TableHead>Hero</TableHead>
+                        <TableHead className="sticky left-0 z-10 bg-card min-w-[130px] shadow-[1px_0_0_var(--border)]">
+                          Hero
+                        </TableHead>
                         {selectedMembers.map((m) => (
-                          <TableHead key={m.id}>{m.player_name}</TableHead>
+                          <TableHead key={m.id} className="min-w-[120px]">
+                            {m.player_name}
+                          </TableHead>
                         ))}
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {unionHeroes.map((hero) => (
                         <TableRow key={hero.hero_id} className="border-border/60">
-                          <TableCell className="font-medium">
+                          <TableCell className="sticky left-0 z-10 bg-card font-medium shadow-[1px_0_0_var(--border)]">
                             {hero.hero_name}{" "}
                             <span className="text-xs text-muted-foreground">
                               (Gen {hero.generation})

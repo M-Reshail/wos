@@ -59,14 +59,14 @@ export default async function LeaderDashboardPage() {
             and recent commander updates.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" asChild className="gap-1.5">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+          <Button variant="outline" asChild className="gap-1.5 w-full sm:w-auto">
             <Link href="/dashboard/compare">
               <GitCompareArrows className="size-4 text-primary" />
-              Compare Players
+              Compare
             </Link>
           </Button>
-          <Button asChild className="gap-1.5 font-semibold">
+          <Button asChild className="gap-1.5 font-semibold w-full sm:w-auto">
             <Link href="/dashboard/members">
               <Users className="size-4" />
               All Members
@@ -76,7 +76,7 @@ export default async function LeaderDashboardPage() {
       </div>
 
       {/* Primary KPI Row */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 sm:gap-4 grid-cols-2 lg:grid-cols-4">
         <Card className="border-border/80 bg-card/95 gold-border-subtle">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <CardDescription>Total Members</CardDescription>
@@ -227,49 +227,85 @@ export default async function LeaderDashboardPage() {
                 description="Once players create or claim profiles—or the Admin adds roster records—members appear here immediately."
               />
             ) : (
-              <div className="rounded-md border border-border/70 overflow-x-auto">
-                <Table>
-                  <TableHeader>
-                    <TableRow className="border-border/70">
-                      <TableHead>Player</TableHead>
-                      <TableHead>Furnace</TableHead>
-                      <TableHead>Troops (I/L/M)</TableHead>
-                      <TableHead>Helios</TableHead>
-                      <TableHead className="text-right">Updated</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {stats.recentlyUpdated.map((member) => (
-                      <TableRow key={member.id} className="border-border/60">
-                        <TableCell>
-                          <Link
-                            href={`/dashboard/members/${member.id}`}
-                            className="font-semibold text-foreground hover:text-primary transition-colors block"
-                          >
+              <>
+                <div className="md:hidden space-y-2.5">
+                  {stats.recentlyUpdated.map((member) => (
+                    <Link
+                      key={member.id}
+                      href={`/dashboard/members/${member.id}`}
+                      className="block rounded-lg border border-border/70 bg-muted/20 p-3 space-y-2 hover:border-primary/40 transition-colors"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="font-semibold text-sm text-foreground truncate">
                             {member.player_name}
-                          </Link>
-                          <span className="font-mono text-[11px] text-muted-foreground">
+                          </p>
+                          <p className="font-mono text-[11px] text-muted-foreground">
                             #{member.in_game_id}
-                          </span>
-                        </TableCell>
-                        <TableCell>
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap justify-end gap-1 shrink-0">
                           <FurnaceBadge level={member.furnace_level} />
-                        </TableCell>
-                        <TableCell className="font-mono text-xs">
+                          <HeliosBadge status={member.helios_status} />
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between text-xs text-muted-foreground pt-1 border-t border-border/50">
+                        <span className="font-mono">
                           {member.infantry_tier} / {member.lancer_tier} /{" "}
                           {member.marksman_tier}
-                        </TableCell>
-                        <TableCell>
-                          <HeliosBadge status={member.helios_status} />
-                        </TableCell>
-                        <TableCell className="text-right font-mono text-xs text-muted-foreground whitespace-nowrap">
+                        </span>
+                        <span className="font-mono">
                           {formatRelativeDate(member.updated_at)}
-                        </TableCell>
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+
+                <div className="hidden md:block rounded-md border border-border/70 overflow-x-auto">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="border-border/70">
+                        <TableHead>Player</TableHead>
+                        <TableHead>Furnace</TableHead>
+                        <TableHead>Troops (I/L/M)</TableHead>
+                        <TableHead>Helios</TableHead>
+                        <TableHead className="text-right">Updated</TableHead>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
+                    </TableHeader>
+                    <TableBody>
+                      {stats.recentlyUpdated.map((member) => (
+                        <TableRow key={member.id} className="border-border/60">
+                          <TableCell>
+                            <Link
+                              href={`/dashboard/members/${member.id}`}
+                              className="font-semibold text-foreground hover:text-primary transition-colors block"
+                            >
+                              {member.player_name}
+                            </Link>
+                            <span className="font-mono text-[11px] text-muted-foreground">
+                              #{member.in_game_id}
+                            </span>
+                          </TableCell>
+                          <TableCell>
+                            <FurnaceBadge level={member.furnace_level} />
+                          </TableCell>
+                          <TableCell className="font-mono text-xs">
+                            {member.infantry_tier} / {member.lancer_tier} /{" "}
+                            {member.marksman_tier}
+                          </TableCell>
+                          <TableCell>
+                            <HeliosBadge status={member.helios_status} />
+                          </TableCell>
+                          <TableCell className="text-right font-mono text-xs text-muted-foreground whitespace-nowrap">
+                            {formatRelativeDate(member.updated_at)}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              </>
             )}
           </CardContent>
         </Card>
