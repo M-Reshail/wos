@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Loader2, Save, Shield, Snowflake, Swords } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -32,7 +31,6 @@ export function PlayerTroopsForm({
   profile: MemberFullDetail;
   troopTiers: TroopTierItem[];
 }) {
-  const router = useRouter();
   const [heliosUnlocked, setHeliosUnlocked] = useState(
     profile.helios_status === "Unlocked"
   );
@@ -62,7 +60,6 @@ export function PlayerTroopsForm({
       } else {
         toast.info(res.message);
       }
-      router.refresh();
     } finally {
       setSaving(false);
     }

@@ -36,19 +36,19 @@ async function MemberDetailContent({
 }) {
   const ctx = await requireRoleContext(["leader", "admin"]);
   const { id } = await params;
+  const isAdmin = ctx.user.role === "admin";
 
-  const [member, catalogs] = await Promise.all([
+  const [member, catalogs, adminUsersData] = await Promise.all([
     getMemberDetailById(id),
     getGameCatalogs(true),
+    isAdmin ? listAdminUsersAndProfiles() : Promise.resolve(null),
   ]);
 
   if (!member) {
     notFound();
   }
 
-  const isAdmin = ctx.user.role === "admin";
   const canEditHeroes = isAdmin || member.user_id === ctx.user.id;
-  const adminUsersData = isAdmin ? await listAdminUsersAndProfiles() : null;
 
   const initials = member.player_name
     .split(/\s+/)

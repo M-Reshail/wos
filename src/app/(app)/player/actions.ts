@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireAuthContext } from "@/lib/auth/session";
+import { requireActionAuthContext as requireAuthContext } from "@/lib/auth/session";
 import { canModifyPlayerProfile } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -21,6 +21,7 @@ export interface PlayerActionResult {
 
 function revalidateMemberViews(playerId?: string) {
   revalidatePath("/player");
+  revalidatePath("/player/onboarding");
   revalidatePath("/player/heroes");
   revalidatePath("/player/troops");
   revalidatePath("/player/history");
@@ -87,6 +88,7 @@ export async function createPlayerProfileAction(input: {
 
   const profileId = String(data);
   revalidateMemberViews(profileId);
+  revalidatePath("/(app)", "layout");
   return {
     ok: true,
     message: "Player profile created and synced with Alliance Command.",
@@ -120,6 +122,7 @@ export async function claimPlayerProfileAction(input: {
 
   const profileId = String(data);
   revalidateMemberViews(profileId);
+  revalidatePath("/(app)", "layout");
   return {
     ok: true,
     message: "Existing player profile verified and linked to your account.",
@@ -183,6 +186,9 @@ export async function updatePlayerProgressAction(
   const changesCount = result?.changes_count ?? 0;
 
   revalidateMemberViews(parsed.data.playerId);
+  if (parsed.data.avatarUrl !== undefined || parsed.data.clearAvatar) {
+    revalidatePath("/(app)", "layout");
+  }
 
   return {
     ok: true,

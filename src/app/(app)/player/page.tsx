@@ -6,13 +6,14 @@ import { getOwnPlayerFullDetail } from "@/lib/services/player";
 
 export default async function PlayerProfilePage() {
   const ctx = await requireAuthContext();
-  const detail = await getOwnPlayerFullDetail(ctx.user.id);
+  const [detail, catalogs] = await Promise.all([
+    getOwnPlayerFullDetail(ctx.user.id),
+    getGameCatalogs(),
+  ]);
 
   if (!detail) {
     redirect("/player/onboarding");
   }
-
-  const catalogs = await getGameCatalogs();
 
   return (
     <PlayerProfileView

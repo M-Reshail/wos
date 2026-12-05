@@ -166,7 +166,6 @@ export function MemberDirectory({
       setCreateOpen(false);
       setNewName("");
       setNewGameId("");
-      router.refresh();
     } finally {
       setCreating(false);
     }

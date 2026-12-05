@@ -113,7 +113,6 @@ export function AdminMemberEditor({
         return;
       }
       toast.success(res.message);
-      router.refresh();
     } finally {
       setSaving(false);
     }
@@ -136,7 +135,6 @@ export function AdminMemberEditor({
       }
       toast.success(res.message);
       setClaimCode(null);
-      router.refresh();
     } finally {
       setLinking(false);
     }
@@ -155,7 +153,6 @@ export function AdminMemberEditor({
       }
       toast.success(res.message);
       setSelectedUserId("");
-      router.refresh();
     } finally {
       setLinking(false);
     }
@@ -186,7 +183,6 @@ export function AdminMemberEditor({
       }
       toast.success(res.message);
       router.push("/dashboard/members");
-      router.refresh();
     } finally {
       setDeleting(false);
     }

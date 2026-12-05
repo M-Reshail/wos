@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import {
   LayoutGrid,
   Loader2,
@@ -71,7 +70,6 @@ export function PlayerHeroesManager({
   catalogHeroes: HeroCatalogItem[];
   readOnly?: boolean;
 }) {
-  const router = useRouter();
   const [viewMode, setViewMode] = useState<"table" | "cards">("table");
   const [classFilter, setClassFilter] = useState<"All" | TroopCategory>("All");
   const [searchTerm, setSearchTerm] = useState("");
@@ -122,7 +120,6 @@ export function PlayerHeroesManager({
         (h) => !ownedHeroIds.has(h.id) && h.id !== selectedHeroId
       );
       setSelectedHeroId(nextRemaining[0]?.id ?? "");
-      router.refresh();
     } finally {
       setAdding(false);
     }
@@ -141,7 +138,6 @@ export function PlayerHeroesManager({
         return;
       }
       toast.success(res.message);
-      router.refresh();
     } finally {
       setBusyHeroId(null);
     }
@@ -156,7 +152,6 @@ export function PlayerHeroesManager({
         return;
       }
       toast.success(`Removed ${heroName} from your roster.`);
-      router.refresh();
     } finally {
       setBusyHeroId(null);
     }

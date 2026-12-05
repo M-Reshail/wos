@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient as createSupabaseAdminClient } from "@supabase/supabase-js";
-import { requireRoleContext } from "@/lib/auth/session";
+import { requireActionRoleContext as requireRoleContext } from "@/lib/auth/session";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -422,6 +422,7 @@ export async function adminUpdateAllianceSettingsAction(
   }
 
   revalidateAllViews();
+  revalidatePath("/(app)", "layout");
   return { ok: true, message: "Alliance settings saved." };
 }
 

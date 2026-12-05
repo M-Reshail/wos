@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import type { AppUser, RoleAssignmentItem } from "@/types/database";
 
@@ -23,17 +24,23 @@ export interface RoleAssignmentAuditRow extends RoleAssignmentItem {
   assigned_by_label: string | null;
 }
 
+const fetchAdminUsersCached = cache(async () => {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("users")
+    .select("id, in_game_id, email, full_name, role, is_active, created_at, updated_at")
+    .order("created_at", { ascending: true });
+  return (data ?? []) as AppUser[];
+});
+
 export async function listAdminUsersAndProfiles(): Promise<{
   users: AdminUserWithProfile[];
   unlinkedProfiles: UnlinkedProfileOption[];
 }> {
   const supabase = await createClient();
 
-  const [{ data: usersData }, { data: profilesData }] = await Promise.all([
-    supabase
-      .from("users")
-      .select("id, in_game_id, email, full_name, role, is_active, created_at, updated_at")
-      .order("created_at", { ascending: true }),
+  const [usersData, { data: profilesData }] = await Promise.all([
+    fetchAdminUsersCached(),
     supabase
       .from("player_profiles")
       .select("id, user_id, player_name, in_game_id, furnace_level")
@@ -72,13 +79,13 @@ export async function listAdminUsersAndProfiles(): Promise<{
 export async function listRoleAssignmentAudit(): Promise<RoleAssignmentAuditRow[]> {
   const supabase = await createClient();
 
-  const [{ data: assignments }, { data: usersData }] = await Promise.all([
+  const [{ data: assignments }, usersData] = await Promise.all([
     supabase
       .from("role_assignments")
       .select("id, user_id, previous_role, new_role, assigned_by, reason, created_at")
       .order("created_at", { ascending: false })
       .limit(100),
-    supabase.from("users").select("id, in_game_id, full_name"),
+    fetchAdminUsersCached(),
   ]);
 
   const userMap = new Map(

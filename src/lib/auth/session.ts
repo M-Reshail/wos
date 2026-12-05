@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -26,7 +27,7 @@ const DEFAULT_ALLIANCE_SETTINGS: AllianceSettings = {
   updated_at: new Date(0).toISOString(),
 };
 
-export async function getOptionalAuthContext(): Promise<AuthContext | null> {
+async function fetchAuthContextUncached(): Promise<AuthContext | null> {
   if (!isSupabaseConfigured()) {
     return null;
   }
@@ -71,12 +72,20 @@ export async function getOptionalAuthContext(): Promise<AuthContext | null> {
   };
 }
 
-export async function requireAuthContext(): Promise<AuthContext> {
+/**
+ * Per-request memoized auth context for Server Components (layouts + pages).
+ * Prevents duplicate `supabase.auth.getUser()` and profile queries within one render.
+ */
+export const getOptionalAuthContext = cache(fetchAuthContextUncached);
+
+async function enforceAuthContext(
+  loader: () => Promise<AuthContext | null>
+): Promise<AuthContext> {
   if (!isSupabaseConfigured()) {
     redirect("/login?error=setup");
   }
 
-  const context = await getOptionalAuthContext();
+  const context = await loader();
   if (!context) {
     redirect("/login");
   }
@@ -88,10 +97,34 @@ export async function requireAuthContext(): Promise<AuthContext> {
   return context;
 }
 
+export async function requireAuthContext(): Promise<AuthContext> {
+  return enforceAuthContext(getOptionalAuthContext);
+}
+
 export async function requireRoleContext(
   allowedRoles: readonly AppRole[]
 ): Promise<AuthContext> {
   const context = await requireAuthContext();
+
+  if (!allowedRoles.includes(context.user.role)) {
+    redirect(getRoleHomePath(context.user.role));
+  }
+
+  return context;
+}
+
+/**
+ * Uncached variants for Server Actions so pre-mutation auth checks do not prime
+ * React `cache()` before post-mutation `revalidatePath` renders run.
+ */
+export async function requireActionAuthContext(): Promise<AuthContext> {
+  return enforceAuthContext(fetchAuthContextUncached);
+}
+
+export async function requireActionRoleContext(
+  allowedRoles: readonly AppRole[]
+): Promise<AuthContext> {
+  const context = await requireActionAuthContext();
 
   if (!allowedRoles.includes(context.user.role)) {
     redirect(getRoleHomePath(context.user.role));

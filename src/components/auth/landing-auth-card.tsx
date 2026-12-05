@@ -66,7 +66,6 @@ export function LandingAuthCard({
       });
       toast.success("Signed in to Alliance Command.");
       router.push(result.redirectTo ?? "/");
-      router.refresh();
     } finally {
       setLoggingIn(false);
     }
@@ -95,7 +94,6 @@ export function LandingAuthCard({
       });
       toast.success("Welcome to State 2977! Complete your commander profile.");
       router.push(result.redirectTo ?? "/player/onboarding");
-      router.refresh();
     } finally {
       setRegistering(false);
     }

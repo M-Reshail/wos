@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   Calendar,
   Clock,
@@ -68,8 +67,6 @@ export function PlayerProfileView({
   furnaceLevels: FurnaceLevelItem[];
   troopTiers: TroopTierItem[];
 }) {
-  const router = useRouter();
-
   // Quick update state
   const [playerName, setPlayerName] = useState(profile.player_name);
   const [inGameId, setInGameId] = useState(profile.in_game_id);
@@ -118,7 +115,6 @@ export function PlayerProfileView({
       } else {
         toast.info(res.message);
       }
-      router.refresh();
     } finally {
       setSaving(false);
     }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Flame, Loader2, Plus, Save, Shield, Sparkles, Swords } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -58,8 +57,6 @@ export function SystemSettingsManager({
   troopTiers: TroopTierItem[];
   furnaceLevels: FurnaceLevelItem[];
 }) {
-  const router = useRouter();
-
   // Alliance settings
   const [allianceName, setAllianceName] = useState(allianceSettings.alliance_name);
   const [allianceTag, setAllianceTag] = useState(allianceSettings.alliance_tag);
@@ -104,7 +101,6 @@ export function SystemSettingsManager({
         return;
       }
       toast.success(res.message);
-      router.refresh();
     } finally {
       setSavingSettings(false);
     }
@@ -127,7 +123,6 @@ export function SystemSettingsManager({
       }
       toast.success(res.message);
       setHeroName("");
-      router.refresh();
     } finally {
       setAddingHero(false);
     }
@@ -145,7 +140,6 @@ export function SystemSettingsManager({
         return;
       }
       toast.success(res.message);
-      router.refresh();
     } finally {
       setTogglingHeroId(null);
     }
@@ -167,7 +161,6 @@ export function SystemSettingsManager({
       toast.success(res.message);
       setTierCode("");
       setTierLabel("");
-      router.refresh();
     } finally {
       setAddingTier(false);
     }
@@ -189,7 +182,6 @@ export function SystemSettingsManager({
       toast.success(res.message);
       setFurnaceCode("");
       setFurnaceLabel("");
-      router.refresh();
     } finally {
       setAddingFurnace(false);
     }

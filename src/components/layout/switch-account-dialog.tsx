@@ -91,8 +91,15 @@ export function SwitchAccountDialog({
       });
       toast.success(`Switched to account #${targetInGameId}.`);
       onOpenChange(false);
-      router.push(result.redirectTo ?? "/");
-      router.refresh();
+      const targetPath = result.redirectTo ?? "/";
+      if (
+        typeof window !== "undefined" &&
+        window.location.pathname === targetPath
+      ) {
+        router.refresh();
+      } else {
+        router.push(targetPath);
+      }
     } finally {
       setSubmitting(false);
     }

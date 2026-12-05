@@ -88,7 +88,6 @@ export function OnboardingForms({
 
       toast.success(res.message);
       router.push("/player");
-      router.refresh();
     } finally {
       setCreating(false);
     }
@@ -108,7 +107,6 @@ export function OnboardingForms({
       }
       toast.success(res.message);
       router.push("/player");
-      router.refresh();
     } finally {
       setClaiming(false);
     }

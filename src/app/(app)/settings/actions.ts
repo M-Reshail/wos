@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireAuthContext } from "@/lib/auth/session";
+import { requireActionAuthContext as requireAuthContext } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import {
   accountSettingsSchema,

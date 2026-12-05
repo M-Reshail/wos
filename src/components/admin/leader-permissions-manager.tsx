@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Crown, History, Loader2, Shield, ShieldOff } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -46,7 +45,6 @@ export function LeaderPermissionsManager({
   users: AdminUserWithProfile[];
   auditRows: RoleAssignmentAuditRow[];
 }) {
-  const router = useRouter();
   const [reasonByUser, setReasonByUser] = useState<Record<string, string>>({});
   const [busyUserId, setBusyUserId] = useState<string | null>(null);
 
@@ -67,7 +65,6 @@ export function LeaderPermissionsManager({
       }
       toast.success(res.message);
       setReasonByUser((prev) => ({ ...prev, [user.id]: "" }));
-      router.refresh();
     } finally {
       setBusyUserId(null);
     }

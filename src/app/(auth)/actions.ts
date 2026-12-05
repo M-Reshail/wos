@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient as createSupabaseAdminClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
@@ -131,6 +132,7 @@ export async function loginAction(input: {
     }
   }
 
+  revalidatePath("/", "layout");
   return {
     ok: true,
     redirectTo: destination,
@@ -205,6 +207,7 @@ export async function registerAction(input: {
         };
       }
 
+      revalidatePath("/", "layout");
       return {
         ok: true,
         redirectTo: "/player/onboarding",
@@ -272,6 +275,7 @@ export async function registerAction(input: {
     };
   }
 
+  revalidatePath("/", "layout");
   return {
     ok: true,
     redirectTo: "/player/onboarding",
@@ -322,5 +326,6 @@ export async function logoutAction(): Promise<never> {
     const supabase = await createClient();
     await supabase.auth.signOut();
   }
+  revalidatePath("/", "layout");
   redirect("/login");
 }

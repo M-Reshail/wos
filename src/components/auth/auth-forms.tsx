@@ -136,7 +136,6 @@ export function LoginForm({
       await storeBrowserCredential({ inGameId, password });
       toast.success("Signed in to Alliance Command.");
       router.push(result.redirectTo ?? "/");
-      router.refresh();
     } finally {
       setSubmitting(false);
     }
@@ -258,7 +257,6 @@ export function RegisterForm({ supabaseConfigured }: { supabaseConfigured: boole
       });
       toast.success("Account registered! Complete your commander profile.");
       router.push(result.redirectTo ?? "/player/onboarding");
-      router.refresh();
     } finally {
       setSubmitting(false);
     }

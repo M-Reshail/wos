@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import {
   computeAverageFurnace,
@@ -196,7 +197,7 @@ export async function listAllianceMembers(
   };
 }
 
-export async function getAllianceOverviewStats(): Promise<AllianceOverviewStats> {
+const fetchAllianceRosterRowsCached = cache(async () => {
   const supabase = await createClient();
   const [{ furnaceLevels, troopTiers }, { data }] = await Promise.all([
     getGameCatalogs(true),
@@ -226,8 +227,19 @@ export async function getAllianceOverviewStats(): Promise<AllianceOverviewStats>
       .order("updated_at", { ascending: false }),
   ]);
 
+  return {
+    furnaceLevels,
+    troopTiers,
+    rows: (data ?? []) as unknown as RawDirectoryRow[],
+  };
+});
+
+export async function getAllianceOverviewStats(): Promise<AllianceOverviewStats> {
+  const { furnaceLevels, troopTiers, rows } =
+    await fetchAllianceRosterRowsCached();
+
   const furnaceOrderMap = new Map(furnaceLevels.map((f) => [f.code, f.sort_order]));
-  const members = ((data ?? []) as unknown as RawDirectoryRow[]).map((row) =>
+  const members = rows.map((row) =>
     mapDirectoryRow(row, furnaceOrderMap, troopTiers)
   );
 
@@ -372,32 +384,11 @@ export interface AllianceRankingMember {
 }
 
 export async function getAllianceRankings(): Promise<AllianceRankingMember[]> {
-  const supabase = await createClient();
-  const [{ furnaceLevels }, { data }] = await Promise.all([
-    getGameCatalogs(true),
-    supabase
-      .from("player_profiles")
-      .select(
-        `
-        id,
-        player_name,
-        in_game_id,
-        furnace_level,
-        helios_status,
-        player_troops (
-          troop_type,
-          tier_code
-        ),
-        player_heroes (
-          star_level
-        )
-      `
-      ),
-  ]);
+  const { furnaceLevels, rows } = await fetchAllianceRosterRowsCached();
 
   const furnaceOrderMap = new Map(furnaceLevels.map((f) => [f.code, f.sort_order]));
 
-  return ((data ?? []) as unknown as RawDirectoryRow[])
+  return rows
     .map((row) => {
       const troopMap: Partial<Record<TroopCategory, string>> = {};
       for (const t of row.player_troops ?? []) {

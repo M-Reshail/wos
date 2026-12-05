@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   CheckCircle2,
   KeyRound,
@@ -61,7 +60,6 @@ export function UserManagementTable({
   users: AdminUserWithProfile[];
   unlinkedProfiles: UnlinkedProfileOption[];
 }) {
-  const router = useRouter();
   const [search, setSearch] = useState("");
   const [busyUserId, setBusyUserId] = useState<string | null>(null);
 
@@ -98,7 +96,6 @@ export function UserManagementTable({
         return;
       }
       toast.success(res.message);
-      router.refresh();
     } finally {
       setBusyUserId(null);
     }
@@ -120,7 +117,6 @@ export function UserManagementTable({
       toast.success(res.message);
       setLinkModalUser(null);
       setSelectedProfileId("");
-      router.refresh();
     } finally {
       setLinking(false);
     }
