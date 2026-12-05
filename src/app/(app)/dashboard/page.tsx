@@ -26,7 +26,6 @@ import {
 import { AllianceFurnaceOverviewCard } from "@/components/leader/alliance-furnace-overview-card";
 import {
   FurnaceBadge,
-  HeliosBadge,
 } from "@/components/shared/game-badges";
 import { EmptyState } from "@/components/shared/empty-state";
 import { requireRoleContext } from "@/lib/auth/session";
@@ -157,7 +156,6 @@ export default async function LeaderDashboardPage() {
                         </div>
                         <div className="flex flex-wrap justify-end gap-1 shrink-0">
                           <FurnaceBadge level={member.furnace_level} />
-                          <HeliosBadge status={member.helios_status} />
                         </div>
                       </div>
                       <div className="flex items-center justify-between text-xs text-muted-foreground pt-1 border-t border-border/50">
@@ -180,7 +178,6 @@ export default async function LeaderDashboardPage() {
                         <TableHead>Player</TableHead>
                         <TableHead>Furnace</TableHead>
                         <TableHead>Troops (I/L/M)</TableHead>
-                        <TableHead>Helios</TableHead>
                         <TableHead className="text-right">Updated</TableHead>
                       </TableRow>
                     </TableHeader>
@@ -204,9 +201,6 @@ export default async function LeaderDashboardPage() {
                           <TableCell className="font-mono text-xs">
                             {member.infantry_tier} / {member.lancer_tier} /{" "}
                             {member.marksman_tier}
-                          </TableCell>
-                          <TableCell>
-                            <HeliosBadge status={member.helios_status} />
                           </TableCell>
                           <TableCell className="text-right font-mono text-xs text-muted-foreground whitespace-nowrap">
                             {formatRelativeDate(member.updated_at)}

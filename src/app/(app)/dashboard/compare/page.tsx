@@ -51,8 +51,8 @@ export default function ComparePlayersPage({
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Compare Player Progression</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Evaluate multiple alliance members side by side across Furnace level, Helios
-          unlocks, troop tiers, and hero star levels.
+          Evaluate multiple alliance members side by side across Furnace level, troop
+          tiers, and hero star levels.
         </p>
       </div>
 

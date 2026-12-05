@@ -22,12 +22,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { HELIOS_STATUSES } from "@/lib/constants/game";
 import {
   claimPlayerProfileAction,
   createPlayerProfileAction,
 } from "@/app/(app)/player/actions";
-import type { FurnaceLevelItem, HeliosStatus, TroopTierItem } from "@/types/database";
+import type { FurnaceLevelItem, TroopTierItem } from "@/types/database";
 
 export function OnboardingForms({
   defaultPlayerName,
@@ -53,7 +52,6 @@ export function OnboardingForms({
   const [inGameId, setInGameId] = useState(defaultInGameId);
   const [allianceName, setAllianceName] = useState("");
   const [furnaceLevel, setFurnaceLevel] = useState(defaultFurnace);
-  const [heliosStatus, setHeliosStatus] = useState<HeliosStatus>("Not Unlocked");
   const [infantryTier, setInfantryTier] = useState(defaultTier);
   const [lancerTier, setLancerTier] = useState(defaultTier);
   const [marksmanTier, setMarksmanTier] = useState(defaultTier);
@@ -74,7 +72,6 @@ export function OnboardingForms({
         inGameId,
         allianceName,
         furnaceLevel,
-        heliosStatus,
         infantryTier,
         lancerTier,
         marksmanTier,
@@ -182,41 +179,20 @@ export function OnboardingForms({
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <Label>Furnace Level</Label>
-                  <Select value={furnaceLevel} onValueChange={setFurnaceLevel}>
-                    <SelectTrigger className="w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {furnaceLevels.map((lvl) => (
-                        <SelectItem key={lvl.code} value={lvl.code}>
-                          {lvl.code} — {lvl.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="space-y-2">
-                  <Label>Helios Status</Label>
-                  <Select
-                    value={heliosStatus}
-                    onValueChange={(v) => setHeliosStatus(v as HeliosStatus)}
-                  >
-                    <SelectTrigger className="w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {HELIOS_STATUSES.map((status) => (
-                        <SelectItem key={status} value={status}>
-                          {status}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
+              <div className="space-y-2">
+                <Label>Furnace Level</Label>
+                <Select value={furnaceLevel} onValueChange={setFurnaceLevel}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {furnaceLevels.map((lvl) => (
+                      <SelectItem key={lvl.code} value={lvl.code}>
+                        {lvl.code} — {lvl.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-3">

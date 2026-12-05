@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Whiteout Survival — State 2977 Alliance Command",
   description:
-    "Centralized alliance member management, hero roster, troop tier, Helios unlock, and progression tracking system for Whiteout Survival State 2977.",
+    "Centralized alliance member management, hero roster, troop tier, furnace progression, and tracking system for Whiteout Survival State 2977.",
 };
 
 export const viewport: Viewport = {

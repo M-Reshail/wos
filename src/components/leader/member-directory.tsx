@@ -47,15 +47,12 @@ import {
 import { EmptyState } from "@/components/shared/empty-state";
 import {
   FurnaceBadge,
-  HeliosBadge,
   TroopTierBadge,
 } from "@/components/shared/game-badges";
-import { HELIOS_STATUSES } from "@/lib/constants/game";
 import { adminCreateMemberAction } from "@/app/(app)/admin/actions";
 import type { DirectoryQueryInput, DirectoryResult } from "@/lib/services/alliance";
 import type {
   FurnaceLevelItem,
-  HeliosStatus,
   TroopTierItem,
 } from "@/types/database";
 
@@ -97,7 +94,6 @@ export function MemberDirectory({
   const [newGameId, setNewGameId] = useState("");
   const [newAlliance, setNewAlliance] = useState("");
   const [newFurnace, setNewFurnace] = useState(defaultFurnace);
-  const [newHelios, setNewHelios] = useState<HeliosStatus>("Not Unlocked");
   const [newInf, setNewInf] = useState(defaultTier);
   const [newLan, setNewLan] = useState(defaultTier);
   const [newMrk, setNewMrk] = useState(defaultTier);
@@ -153,7 +149,6 @@ export function MemberDirectory({
         inGameId: newGameId,
         allianceName: newAlliance,
         furnaceLevel: newFurnace,
-        heliosStatus: newHelios,
         infantryTier: newInf,
         lancerTier: newLan,
         marksmanTier: newMrk,
@@ -174,8 +169,7 @@ export function MemberDirectory({
   const hasActiveFilters =
     Boolean(filters.search) ||
     filters.furnace !== "all" ||
-    filters.troopTier !== "all" ||
-    filters.helios !== "all";
+    filters.troopTier !== "all";
 
   return (
     <div className="space-y-4">
@@ -253,40 +247,20 @@ export function MemberDirectory({
                       />
                     </div>
 
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <div className="space-y-1.5">
-                        <Label>Furnace Level</Label>
-                        <Select value={newFurnace} onValueChange={setNewFurnace}>
-                          <SelectTrigger className="w-full">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {furnaceLevels.map((lvl) => (
-                              <SelectItem key={lvl.code} value={lvl.code}>
-                                {lvl.code}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div className="space-y-1.5">
-                        <Label>Helios Status</Label>
-                        <Select
-                          value={newHelios}
-                          onValueChange={(v) => setNewHelios(v as HeliosStatus)}
-                        >
-                          <SelectTrigger className="w-full">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {HELIOS_STATUSES.map((s) => (
-                              <SelectItem key={s} value={s}>
-                                {s}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
+                    <div className="space-y-1.5">
+                      <Label>Furnace Level</Label>
+                      <Select value={newFurnace} onValueChange={setNewFurnace}>
+                        <SelectTrigger className="w-full">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {furnaceLevels.map((lvl) => (
+                            <SelectItem key={lvl.code} value={lvl.code}>
+                              {lvl.code}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </div>
 
                     <div className="grid gap-3 sm:grid-cols-3">
@@ -393,25 +367,6 @@ export function MemberDirectory({
             </Select>
 
             <Select
-              value={filters.helios}
-              onValueChange={(v) =>
-                pushParams({
-                  helios: v as DirectoryQueryInput["helios"],
-                  page: 1,
-                })
-              }
-            >
-              <SelectTrigger className="w-full sm:w-[165px]">
-                <SelectValue placeholder="Helios Status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Helios Statuses</SelectItem>
-                <SelectItem value="Unlocked">Helios Unlocked</SelectItem>
-                <SelectItem value="Not Unlocked">Not Unlocked</SelectItem>
-              </SelectContent>
-            </Select>
-
-            <Select
               value={`${filters.sortBy}:${filters.sortDir}`}
               onValueChange={(val) => {
                 const [sortBy, sortDir] = val.split(":") as [
@@ -461,7 +416,7 @@ export function MemberDirectory({
         <EmptyState
           icon={Users}
           title="No matching alliance members"
-          description="Try clearing search keywords or adjusting Furnace, Troop Tier, or Helios filters."
+          description="Try clearing search keywords or adjusting Furnace or Troop Tier filters."
         />
       ) : (
         <>
@@ -483,7 +438,6 @@ export function MemberDirectory({
                     </div>
                     <div className="flex flex-wrap justify-end gap-1.5 shrink-0">
                       <FurnaceBadge level={member.furnace_level} />
-                      <HeliosBadge status={member.helios_status} />
                     </div>
                   </div>
 
@@ -539,7 +493,6 @@ export function MemberDirectory({
                       <TableHead>Infantry</TableHead>
                       <TableHead>Lancer</TableHead>
                       <TableHead>Marksman</TableHead>
-                      <TableHead>Helios</TableHead>
                       <TableHead>
                         <button
                           type="button"
@@ -584,9 +537,6 @@ export function MemberDirectory({
                         </TableCell>
                         <TableCell>
                           <TroopTierBadge tier={member.marksman_tier} />
-                        </TableCell>
-                        <TableCell>
-                          <HeliosBadge status={member.helios_status} />
                         </TableCell>
                         <TableCell className="font-mono text-xs text-muted-foreground whitespace-nowrap">
                           {formatDate(member.updated_at)}

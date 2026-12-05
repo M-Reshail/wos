@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Award, Flame, Snowflake, Swords, Trophy } from "lucide-react";
+import { Award, Flame, Swords, Trophy } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -17,7 +17,6 @@ import {
 } from "@/components/ui/table";
 import {
   FurnaceBadge,
-  HeliosBadge,
   TroopTierBadge,
 } from "@/components/shared/game-badges";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -46,8 +45,7 @@ export default async function AllianceStatisticsPage() {
           Alliance Statistics &amp; Rankings
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Furnace distribution, Helios adoption rate, troop readiness breakdown, and
-          member power rankings.
+          Furnace distribution, troop readiness breakdown, and member power rankings.
         </p>
       </div>
 
@@ -95,39 +93,14 @@ export default async function AllianceStatisticsPage() {
         <Card className="border-border/80 bg-card/90">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              <Snowflake className="size-4 text-sky-400" aria-hidden="true" />
-              Helios &amp; Troop Tier Readiness
+              <Swords className="size-4 text-primary" aria-hidden="true" />
+              Troop Tier Readiness
             </CardTitle>
             <CardDescription>
-              Unlocked Helios: {stats.heliosUnlockedCount} / {stats.totalMembers} members
+              Troop tier counts across {stats.totalMembers} active alliance members
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs">
-                <span>Helios Adoption</span>
-                <span className="font-mono font-semibold text-sky-700 dark:text-sky-300">
-                  {stats.totalMembers > 0
-                    ? `${Math.round((stats.heliosUnlockedCount / stats.totalMembers) * 100)}%`
-                    : "0%"}
-                </span>
-              </div>
-              <div className="h-2.5 w-full rounded-full bg-secondary overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-sky-400"
-                  style={{
-                    width: `${
-                      stats.totalMembers > 0
-                        ? Math.round(
-                            (stats.heliosUnlockedCount / stats.totalMembers) * 100
-                          )
-                        : 0
-                    }%`,
-                  }}
-                />
-              </div>
-            </div>
-
             <div className="rounded-lg border border-border/70 overflow-x-auto">
               <Table>
                 <TableHeader>
@@ -169,7 +142,7 @@ export default async function AllianceStatisticsPage() {
             Alliance Progression Rankings
           </CardTitle>
           <CardDescription>
-            Ranked by Furnace Level, Helios Unlock status, and Hero Star Power Score.
+            Ranked by Furnace Level and Hero Star Power Score.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -214,7 +187,6 @@ export default async function AllianceStatisticsPage() {
 
                     <div className="flex flex-wrap items-center gap-1.5">
                       <FurnaceBadge level={member.furnace_level} />
-                      <HeliosBadge status={member.helios_status} />
                       <TroopTierBadge tier={member.infantry_tier} labelPrefix="INF" />
                       <TroopTierBadge tier={member.lancer_tier} labelPrefix="LAN" />
                       <TroopTierBadge tier={member.marksman_tier} labelPrefix="MRK" />
@@ -230,7 +202,6 @@ export default async function AllianceStatisticsPage() {
                       <TableHead className="w-16">Rank</TableHead>
                       <TableHead>Commander</TableHead>
                       <TableHead>Furnace</TableHead>
-                      <TableHead>Helios</TableHead>
                       <TableHead>Infantry / Lancer / Marksman</TableHead>
                       <TableHead className="text-right">Heroes (5★)</TableHead>
                       <TableHead className="text-right">Hero Score</TableHead>
@@ -255,9 +226,6 @@ export default async function AllianceStatisticsPage() {
                         </TableCell>
                         <TableCell>
                           <FurnaceBadge level={member.furnace_level} />
-                        </TableCell>
-                        <TableCell>
-                          <HeliosBadge status={member.helios_status} />
                         </TableCell>
                         <TableCell>
                           <div className="flex flex-wrap gap-1.5">

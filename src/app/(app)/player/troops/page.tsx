@@ -18,9 +18,9 @@ export default async function PlayerTroopsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">My Troops &amp; Helios</h1>
+        <h1 className="text-2xl font-bold tracking-tight">My Troops</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Track Infantry, Lancer, and Marksman tiers alongside Helios unlock readiness.
+          Track your unlocked Infantry, Lancer, and Marksman tiers (T11 indicates Helios).
         </p>
       </div>
 

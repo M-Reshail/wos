@@ -31,7 +31,6 @@ import {
 import { EmptyState } from "@/components/shared/empty-state";
 import {
   FurnaceBadge,
-  HeliosBadge,
   HeroStarBadge,
   TroopTierBadge,
 } from "@/components/shared/game-badges";
@@ -97,8 +96,7 @@ export function PlayerComparison({
         <CardHeader>
           <CardTitle className="text-base">Select Members to Compare (up to 4)</CardTitle>
           <CardDescription>
-            Compare Furnace Level, Troop Tiers, Helios unlock status, and hero star
-            levels side by side.
+            Compare Furnace Level, Troop Tiers, and hero star levels side by side.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -199,16 +197,6 @@ export function PlayerComparison({
                       {selectedMembers.map((m) => (
                         <TableCell key={m.id}>
                           <FurnaceBadge level={m.furnace_level} />
-                        </TableCell>
-                      ))}
-                    </TableRow>
-                    <TableRow className="border-border/60">
-                      <TableCell className="sticky left-0 z-10 bg-card font-medium shadow-[1px_0_0_var(--border)]">
-                        Helios Status
-                      </TableCell>
-                      {selectedMembers.map((m) => (
-                        <TableCell key={m.id}>
-                          <HeliosBadge status={m.helios_status} />
                         </TableCell>
                       ))}
                     </TableRow>

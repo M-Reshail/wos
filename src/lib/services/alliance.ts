@@ -431,8 +431,6 @@ export async function getAllianceRankings(): Promise<AllianceRankingMember[]> {
     .sort(
       (a, b) =>
         b.furnace_sort_order - a.furnace_sort_order ||
-        (b.helios_status === "Unlocked" ? 1 : 0) -
-          (a.helios_status === "Unlocked" ? 1 : 0) ||
         b.hero_power_score - a.hero_power_score ||
         a.player_name.localeCompare(b.player_name)
     );

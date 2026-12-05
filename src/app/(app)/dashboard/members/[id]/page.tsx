@@ -12,7 +12,6 @@ import { AdminMemberEditor } from "@/components/leader/admin-member-editor";
 import { PlayerHeroesManager } from "@/components/player/player-heroes-manager";
 import {
   FurnaceBadge,
-  HeliosBadge,
   TroopTierBadge,
 } from "@/components/shared/game-badges";
 import { HistoryTimeline } from "@/components/shared/history-timeline";
@@ -101,7 +100,6 @@ async function MemberDetailContent({
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <FurnaceBadge level={member.furnace_level} />
-                  <HeliosBadge status={member.helios_status} />
                   <TroopTierBadge tier={member.infantry_tier} labelPrefix="INF" />
                   <TroopTierBadge tier={member.lancer_tier} labelPrefix="LAN" />
                   <TroopTierBadge tier={member.marksman_tier} labelPrefix="MRK" />
@@ -132,7 +130,7 @@ async function MemberDetailContent({
             Progression History ({member.history.length})
           </TabsTrigger>
           <TabsTrigger value="heroes">Heroes ({member.hero_count})</TabsTrigger>
-          <TabsTrigger value="troops">Troops &amp; Helios</TabsTrigger>
+          <TabsTrigger value="troops">Troops</TabsTrigger>
           {isAdmin ? <TabsTrigger value="admin">Admin Controls</TabsTrigger> : null}
         </TabsList>
 
@@ -150,17 +148,7 @@ async function MemberDetailContent({
         </TabsContent>
 
         <TabsContent value="troops" className="mt-4">
-          <div className="grid gap-4 md:grid-cols-4">
-            <Card className="border-border/80 bg-card/90">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm text-muted-foreground">
-                  Helios Status
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <HeliosBadge status={member.helios_status} />
-              </CardContent>
-            </Card>
+          <div className="grid gap-4 md:grid-cols-3">
             {[
               { label: "Infantry", tier: member.infantry_tier },
               { label: "Lancer", tier: member.lancer_tier },

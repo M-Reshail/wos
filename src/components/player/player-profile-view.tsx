@@ -10,7 +10,6 @@ import {
   Loader2,
   Save,
   Search,
-  Snowflake,
   Sparkles,
   Swords,
 } from "lucide-react";
@@ -34,10 +33,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
 import {
   FurnaceBadge,
-  HeliosBadge,
   HeroStarBadge,
   TroopTierBadge,
 } from "@/components/shared/game-badges";
@@ -45,7 +42,6 @@ import { CompactHistoryTable } from "@/components/shared/history-timeline";
 import { updatePlayerProgressAction } from "@/app/(app)/player/actions";
 import type {
   FurnaceLevelItem,
-  HeliosStatus,
   MemberFullDetail,
   TroopTierItem,
 } from "@/types/database";
@@ -73,9 +69,6 @@ export function PlayerProfileView({
   const [allianceName, setAllianceName] = useState(profile.alliance_name);
   const [avatarUrl, setAvatarUrl] = useState(profile.avatar_url ?? "");
   const [furnaceLevel, setFurnaceLevel] = useState(profile.furnace_level);
-  const [heliosUnlocked, setHeliosUnlocked] = useState(
-    profile.helios_status === "Unlocked"
-  );
   const [infantryTier, setInfantryTier] = useState(profile.infantry_tier);
   const [lancerTier, setLancerTier] = useState(profile.lancer_tier);
   const [marksmanTier, setMarksmanTier] = useState(profile.marksman_tier);
@@ -90,7 +83,6 @@ export function PlayerProfileView({
     e.preventDefault();
     setSaving(true);
     try {
-      const nextHelios: HeliosStatus = heliosUnlocked ? "Unlocked" : "Not Unlocked";
       const res = await updatePlayerProgressAction({
         playerId: profile.id,
         playerName,
@@ -99,7 +91,6 @@ export function PlayerProfileView({
         avatarUrl: avatarUrl.trim() ? avatarUrl.trim() : null,
         clearAvatar: !avatarUrl.trim() && Boolean(profile.avatar_url),
         furnaceLevel,
-        heliosStatus: nextHelios,
         infantryTier,
         lancerTier,
         marksmanTier,
@@ -187,7 +178,6 @@ export function PlayerProfileView({
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <FurnaceBadge level={profile.furnace_level} />
-                  <HeliosBadge status={profile.helios_status} />
                   <TroopTierBadge tier={profile.infantry_tier} labelPrefix="INF" />
                   <TroopTierBadge tier={profile.lancer_tier} labelPrefix="LAN" />
                   <TroopTierBadge tier={profile.marksman_tier} labelPrefix="MRK" />
@@ -247,9 +237,9 @@ export function PlayerProfileView({
               Update Commander Progress
             </CardTitle>
             <CardDescription>
-              Submit your latest Furnace, Troop Tiers, Helios unlock status, or profile
-              info. Every changed field is automatically preserved in history and visible
-              in the Leader Dashboard immediately.
+              Submit your latest Furnace, Troop Tiers, or profile info. Every changed field
+              is automatically preserved in history and visible in the Leader Dashboard
+              immediately.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -298,42 +288,20 @@ export function PlayerProfileView({
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2 items-end">
-                <div className="space-y-2">
-                  <Label>Current Furnace Level</Label>
-                  <Select value={furnaceLevel} onValueChange={setFurnaceLevel}>
-                    <SelectTrigger className="w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {furnaceLevels.map((lvl) => (
-                        <SelectItem key={lvl.code} value={lvl.code}>
-                          {lvl.code} — {lvl.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="flex items-center justify-between rounded-lg border border-border/80 bg-muted/40 px-4 py-2.5">
-                  <div className="space-y-0.5">
-                    <Label
-                      htmlFor="helios-switch"
-                      className="flex items-center gap-1.5 text-sm font-medium"
-                    >
-                      <Snowflake className="size-4 text-sky-400" aria-hidden="true" />
-                      Helios Status
-                    </Label>
-                    <p className="text-xs text-muted-foreground">
-                      {heliosUnlocked ? "Unlocked" : "Not Unlocked"}
-                    </p>
-                  </div>
-                  <Switch
-                    id="helios-switch"
-                    checked={heliosUnlocked}
-                    onCheckedChange={setHeliosUnlocked}
-                  />
-                </div>
+              <div className="space-y-2">
+                <Label>Current Furnace Level</Label>
+                <Select value={furnaceLevel} onValueChange={setFurnaceLevel}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {furnaceLevels.map((lvl) => (
+                      <SelectItem key={lvl.code} value={lvl.code}>
+                        {lvl.code} — {lvl.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-3">
@@ -452,10 +420,6 @@ export function PlayerProfileView({
               </Button>
             </CardHeader>
             <CardContent className="space-y-2.5 text-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Helios Tech</span>
-                <HeliosBadge status={profile.helios_status} />
-              </div>
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Infantry</span>
                 <TroopTierBadge tier={profile.infantry_tier} />

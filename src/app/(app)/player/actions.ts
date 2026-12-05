@@ -51,7 +51,7 @@ export async function createPlayerProfileAction(input: {
   inGameId: string;
   allianceName: string;
   furnaceLevel: string;
-  heliosStatus: "Not Unlocked" | "Unlocked";
+  heliosStatus?: "Not Unlocked" | "Unlocked";
   infantryTier: string;
   lancerTier: string;
   marksmanTier: string;

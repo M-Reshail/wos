@@ -100,7 +100,7 @@ export const createPlayerProfileSchema = z.object({
   inGameId: inGameIdSchema,
   allianceName: allianceNameSchema,
   furnaceLevel: z.string().trim().min(1, "Select a furnace level."),
-  heliosStatus: heliosStatusSchema,
+  heliosStatus: heliosStatusSchema.optional().default("Not Unlocked"),
   infantryTier: z.string().trim().min(1, "Select an Infantry tier."),
   lancerTier: z.string().trim().min(1, "Select a Lancer tier."),
   marksmanTier: z.string().trim().min(1, "Select a Marksman tier."),

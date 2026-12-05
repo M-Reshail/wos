@@ -39,7 +39,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
 import {
   adminDeleteMemberAction,
   adminGenerateClaimCodeAction,
@@ -49,7 +48,6 @@ import {
 import type { AdminUserWithProfile } from "@/lib/services/admin";
 import type {
   FurnaceLevelItem,
-  HeliosStatus,
   MemberFullDetail,
   TroopTierItem,
 } from "@/types/database";
@@ -71,9 +69,6 @@ export function AdminMemberEditor({
   const [inGameId, setInGameId] = useState(member.in_game_id);
   const [allianceName, setAllianceName] = useState(member.alliance_name);
   const [furnaceLevel, setFurnaceLevel] = useState(member.furnace_level);
-  const [heliosUnlocked, setHeliosUnlocked] = useState(
-    member.helios_status === "Unlocked"
-  );
   const [infantryTier, setInfantryTier] = useState(member.infantry_tier);
   const [lancerTier, setLancerTier] = useState(member.lancer_tier);
   const [marksmanTier, setMarksmanTier] = useState(member.marksman_tier);
@@ -96,14 +91,12 @@ export function AdminMemberEditor({
     e.preventDefault();
     setSaving(true);
     try {
-      const nextHelios: HeliosStatus = heliosUnlocked ? "Unlocked" : "Not Unlocked";
       const res = await adminUpdateMemberAction({
         playerId: member.id,
         playerName,
         inGameId,
         allianceName,
         furnaceLevel,
-        heliosStatus: nextHelios,
         infantryTier,
         lancerTier,
         marksmanTier,
@@ -195,8 +188,8 @@ export function AdminMemberEditor({
         <CardHeader>
           <CardTitle className="text-lg">Admin Member Editor</CardTitle>
           <CardDescription>
-            Directly edit this member&apos;s profile, furnace, troops, or Helios status.
-            All Admin edits are recorded in the permanent progression log.
+            Directly edit this member&apos;s profile, furnace, or troop tiers. All Admin
+            edits are recorded in the permanent progression log.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -232,35 +225,20 @@ export function AdminMemberEditor({
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 items-end">
-              <div className="space-y-1.5">
-                <Label>Furnace Level</Label>
-                <Select value={furnaceLevel} onValueChange={setFurnaceLevel}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {furnaceLevels.map((lvl) => (
-                      <SelectItem key={lvl.code} value={lvl.code}>
-                        {lvl.code} — {lvl.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="flex items-center justify-between rounded-lg border border-border/80 bg-muted/40 px-4 py-2">
-                <div>
-                  <Label className="text-sm">Helios Status</Label>
-                  <p className="text-xs text-muted-foreground">
-                    {heliosUnlocked ? "Unlocked" : "Not Unlocked"}
-                  </p>
-                </div>
-                <Switch
-                  checked={heliosUnlocked}
-                  onCheckedChange={setHeliosUnlocked}
-                />
-              </div>
+            <div className="space-y-1.5">
+              <Label>Furnace Level</Label>
+              <Select value={furnaceLevel} onValueChange={setFurnaceLevel}>
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {furnaceLevels.map((lvl) => (
+                    <SelectItem key={lvl.code} value={lvl.code}>
+                      {lvl.code} — {lvl.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">

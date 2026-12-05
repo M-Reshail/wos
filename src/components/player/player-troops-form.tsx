@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2, Save, Shield, Snowflake, Swords } from "lucide-react";
+import { Loader2, Save, Shield, Swords } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,10 +19,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
-import { HeliosBadge, TroopTierBadge } from "@/components/shared/game-badges";
+import { TroopTierBadge } from "@/components/shared/game-badges";
 import { updatePlayerProgressAction } from "@/app/(app)/player/actions";
-import type { HeliosStatus, MemberFullDetail, TroopTierItem } from "@/types/database";
+import type { MemberFullDetail, TroopTierItem } from "@/types/database";
 
 export function PlayerTroopsForm({
   profile,
@@ -31,9 +30,6 @@ export function PlayerTroopsForm({
   profile: MemberFullDetail;
   troopTiers: TroopTierItem[];
 }) {
-  const [heliosUnlocked, setHeliosUnlocked] = useState(
-    profile.helios_status === "Unlocked"
-  );
   const [infantryTier, setInfantryTier] = useState(profile.infantry_tier);
   const [lancerTier, setLancerTier] = useState(profile.lancer_tier);
   const [marksmanTier, setMarksmanTier] = useState(profile.marksman_tier);
@@ -43,10 +39,8 @@ export function PlayerTroopsForm({
     e.preventDefault();
     setSaving(true);
     try {
-      const nextHelios: HeliosStatus = heliosUnlocked ? "Unlocked" : "Not Unlocked";
       const res = await updatePlayerProgressAction({
         playerId: profile.id,
-        heliosStatus: nextHelios,
         infantryTier,
         lancerTier,
         marksmanTier,
@@ -67,28 +61,6 @@ export function PlayerTroopsForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <Card className="border-border/90 bg-card/95 gold-glow-subtle">
-        <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="space-y-1">
-            <CardTitle className="text-lg flex items-center gap-2">
-              <Snowflake className="size-5 text-sky-400" aria-hidden="true" />
-              Helios War Academy Status
-            </CardTitle>
-            <CardDescription>
-              Indicate whether your Helios (FC5+ Crystal Lab) troops are unlocked.
-            </CardDescription>
-          </div>
-          <div className="flex items-center gap-3">
-            <HeliosBadge status={heliosUnlocked ? "Unlocked" : "Not Unlocked"} />
-            <Switch
-              checked={heliosUnlocked}
-              onCheckedChange={setHeliosUnlocked}
-              aria-label="Toggle Helios unlock status"
-            />
-          </div>
-        </CardHeader>
-      </Card>
-
       <div className="grid gap-4 md:grid-cols-3">
         {[
           {
@@ -157,7 +129,7 @@ export function PlayerTroopsForm({
         ) : (
           <>
             <Save className="size-4" />
-            Save Troop &amp; Helios Update
+            Save Troop Update
           </>
         )}
       </Button>

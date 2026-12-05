@@ -17,7 +17,7 @@ export default async function PlayerHistoryPage() {
         <h1 className="text-2xl font-bold tracking-tight">My Progression History</h1>
         <p className="text-sm text-muted-foreground mt-1">
           Permanent chronological log of every update to your profile, furnace, troops,
-          Helios status, and heroes.
+          and heroes.
         </p>
       </div>
 

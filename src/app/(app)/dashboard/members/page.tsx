@@ -55,8 +55,8 @@ export default function AllMembersPage({
       <div>
         <h1 className="text-2xl font-bold tracking-tight">All Alliance Members</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Search by player name or in-game ID, filter by Furnace, Troop Tier, or Helios
-          unlock, and inspect individual progression histories.
+          Search by player name or in-game ID, filter by Furnace or Troop Tier, and
+          inspect individual progression histories.
         </p>
       </div>
 

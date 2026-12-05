@@ -77,18 +77,12 @@ function SnapshotComparisonPanel({
           {snapshot.furnace_level}
         </Badge>
       </div>
-      <div className="grid grid-cols-2 gap-2 text-xs">
-        <div className="rounded bg-muted/50 px-2.5 py-1.5">
-          <span className="text-muted-foreground block">Helios</span>
-          <span className="font-medium text-foreground">{snapshot.helios_status}</span>
-        </div>
-        <div className="rounded bg-muted/50 px-2.5 py-1.5">
-          <span className="text-muted-foreground block">Infantry / Lancer / Marksman</span>
-          <span className="font-mono font-medium text-foreground">
-            {snapshot.troops.Infantry ?? "—"} / {snapshot.troops.Lancer ?? "—"} /{" "}
-            {snapshot.troops.Marksman ?? "—"}
-          </span>
-        </div>
+      <div className="rounded bg-muted/50 px-2.5 py-1.5 text-xs">
+        <span className="text-muted-foreground block">Infantry / Lancer / Marksman</span>
+        <span className="font-mono font-medium text-foreground">
+          {snapshot.troops.Infantry ?? "—"} / {snapshot.troops.Lancer ?? "—"} /{" "}
+          {snapshot.troops.Marksman ?? "—"}
+        </span>
       </div>
       <div>
         <span className="text-xs text-muted-foreground block mb-1.5">
@@ -130,7 +124,7 @@ export function HistoryTimeline({
       <EmptyState
         icon={History}
         title="No progression history yet"
-        description="Updates to furnace level, troop tiers, Helios unlock status, or heroes will appear here in chronological order."
+        description="Updates to furnace level, troop tiers, or heroes will appear here in chronological order."
       />
     );
   }

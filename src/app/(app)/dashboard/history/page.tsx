@@ -11,8 +11,8 @@ export default async function AllianceHistoryPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Alliance Progression History</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Immutable chronological timeline of every Furnace, Troop, Helios, and Hero
-          update submitted across the alliance.
+          Immutable chronological timeline of every Furnace, Troop, and Hero update
+          submitted across the alliance.
         </p>
       </div>
 
