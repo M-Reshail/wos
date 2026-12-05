@@ -3,9 +3,7 @@ import {
   ArrowRight,
   BarChart3,
   Clock,
-  Flame,
   GitCompareArrows,
-  Snowflake,
   Swords,
   Users,
 } from "lucide-react";
@@ -25,6 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { AllianceFurnaceOverviewCard } from "@/components/leader/alliance-furnace-overview-card";
 import {
   FurnaceBadge,
   HeliosBadge,
@@ -43,112 +42,32 @@ function formatRelativeDate(iso: string): string {
 }
 
 export default async function LeaderDashboardPage() {
-  const ctx = await requireRoleContext(["leader", "admin"]);
+  await requireRoleContext(["leader", "admin"]);
   const stats = await getAllianceOverviewStats();
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">
-            {ctx.allianceSettings.alliance_name} — Command Overview
-          </h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Live alliance readiness across furnace levels, Helios unlocks, troop tiers,
-            and recent commander updates.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
-          <Button variant="outline" asChild className="gap-1.5 w-full sm:w-auto">
-            <Link href="/dashboard/compare">
-              <GitCompareArrows className="size-4 text-primary" />
-              Compare
-            </Link>
-          </Button>
-          <Button asChild className="gap-1.5 font-semibold w-full sm:w-auto">
-            <Link href="/dashboard/members">
-              <Users className="size-4" />
-              All Members
-            </Link>
-          </Button>
-        </div>
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-end gap-2">
+        <Button variant="outline" asChild className="gap-1.5 w-full sm:w-auto">
+          <Link href="/dashboard/compare">
+            <GitCompareArrows className="size-4 text-primary" />
+            Compare
+          </Link>
+        </Button>
+        <Button asChild className="gap-1.5 font-semibold w-full sm:w-auto">
+          <Link href="/dashboard/members">
+            <Users className="size-4" />
+            All Members
+          </Link>
+        </Button>
       </div>
 
-      {/* Single Alliance Overview Card */}
-      <Card className="border-border/80 bg-card/95 gold-border-subtle">
-        <CardHeader className="pb-3 flex flex-row items-center justify-between gap-2">
-          <div>
-            <CardTitle className="text-base sm:text-lg flex items-center gap-2">
-              <Users className="size-4 sm:size-5 text-primary" aria-hidden="true" />
-              Alliance Overview
-            </CardTitle>
-            <CardDescription className="text-xs mt-0.5">
-              Registered members and Helios (T11+) readiness by troop type
-            </CardDescription>
-          </div>
-          {stats.averageFurnaceLabel !== "—" ? (
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-muted/50 px-2.5 py-1 text-xs font-mono shrink-0">
-              <Flame className="size-3.5 text-amber-400" aria-hidden="true" />
-              <span className="text-muted-foreground hidden sm:inline">Avg Furnace:</span>
-              <span className="font-semibold text-primary">
-                {stats.averageFurnaceLabel}
-              </span>
-            </div>
-          ) : null}
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="rounded-lg border border-border/75 bg-muted/30 p-3.5">
-              <div className="flex items-center justify-between gap-1 text-xs text-muted-foreground">
-                <span>Total Members</span>
-                <Users className="size-3.5 text-primary shrink-0" aria-hidden="true" />
-              </div>
-              <div className="mt-1.5 text-2xl sm:text-3xl font-bold font-mono">
-                {stats.totalMembers}
-              </div>
-            </div>
-
-            <div className="rounded-lg border border-border/75 bg-muted/30 p-3.5">
-              <div className="flex items-center justify-between gap-1 text-xs text-muted-foreground">
-                <span>Helios Infantry</span>
-                <Snowflake
-                  className="size-3.5 text-sky-600 dark:text-sky-400 shrink-0"
-                  aria-hidden="true"
-                />
-              </div>
-              <div className="mt-1.5 text-2xl sm:text-3xl font-bold font-mono text-sky-700 dark:text-sky-300">
-                {stats.heliosInfantryCount}
-              </div>
-            </div>
-
-            <div className="rounded-lg border border-border/75 bg-muted/30 p-3.5">
-              <div className="flex items-center justify-between gap-1 text-xs text-muted-foreground">
-                <span>Helios Lancer</span>
-                <Snowflake
-                  className="size-3.5 text-sky-600 dark:text-sky-400 shrink-0"
-                  aria-hidden="true"
-                />
-              </div>
-              <div className="mt-1.5 text-2xl sm:text-3xl font-bold font-mono text-sky-700 dark:text-sky-300">
-                {stats.heliosLancerCount}
-              </div>
-            </div>
-
-            <div className="rounded-lg border border-border/75 bg-muted/30 p-3.5">
-              <div className="flex items-center justify-between gap-1 text-xs text-muted-foreground">
-                <span>Helios Marksman</span>
-                <Snowflake
-                  className="size-3.5 text-sky-600 dark:text-sky-400 shrink-0"
-                  aria-hidden="true"
-                />
-              </div>
-              <div className="mt-1.5 text-2xl sm:text-3xl font-bold font-mono text-sky-700 dark:text-sky-300">
-                {stats.heliosMarksmanCount}
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      {/* Expandable Total Members & FC Breakdown Card */}
+      <AllianceFurnaceOverviewCard
+        totalMembers={stats.totalMembers}
+        averageFurnaceLabel={stats.averageFurnaceLabel}
+        furnaceCounts={stats.allFurnaceCounts}
+      />
 
       {/* Troop Category Matrix + Recently Updated */}
       <div className="grid gap-6 lg:grid-cols-3">
